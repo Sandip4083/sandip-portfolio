@@ -1,6 +1,7 @@
 import KIITLogo from "../images/KIIT-logo.png";
 import SmartLogo from "../images/smart.png";
 import KidsLogo from "../images/kids.png";
+import TaskflowLogo from "../images/Taskflow.png";
 
 export const Bio = {
   name: "Sandip Kumar Sah",
@@ -177,6 +178,12 @@ export const certificates = [
   {
     title: "Others",
     certs: [
+        {
+        name: "DevOps & Cloud Automation",
+        image:
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB43GYezQzyT0zoE4xlEVTixdZ1R-DmvOkdjk5XdMh-Q&s=10",
+        link: "https://drive.google.com/file/d/1zIJeIl5kfVg4qPIVvX5Hmevkb-iW-07S/view?usp=drive_link",
+      },
       {
         name: "AWS_Cloud",
         image: "https://www.svgrepo.com/show/373458/aws.svg",
@@ -217,6 +224,19 @@ export const education = [
 ];
 
 export const projects = [
+  {
+    id: 97,
+    title: " TaskFlow-Customer Engagement – Web App",
+    date: "Dec 2025 – Jun 2026",
+    description:
+      "A production-grade, full-stack Kanban task management platform for modern teams.Organize projects, drag-and-drop tasks, track analytics, and collaborate — all with a premium UI.",
+    image: TaskflowLogo,
+    tags: ["JS", "React", "TypeScript", "NestJS", "MongoDB"],
+    category: "web app",
+    isLogo: true,
+    About: "https://sandip4083.github.io/taskflow/",
+    Live: "https://taskflow-inky-theta.vercel.app/login",
+  },
   {
     id: 98,
     title: "KIITGO – Smart Bus Service Management System",
