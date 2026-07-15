@@ -208,7 +208,25 @@ export const certificates = [
   },
 ];
 
-export const experiences = [];
+export const experiences = [
+  {
+    id: 0,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTp6-vpOW3mYo4mZRdCeo1GCHxlQsRQ9OcmhPI_r1HNpg&s=10",
+    role: "Full Stack (MERN) Developer Intern",
+    company: "AICTE – EduSkills",
+    date: "Dec 2025 – Jun 2026",
+    desc: "• Developed a Customer Engagement Task Tracking application using Node.js and MongoDB to manage and monitor customer engagement activities efficiently.\n• Implemented secure Login and Signup functionality using JWT-based Access Tokens and Refresh Tokens for authentication and authorization.\n• Designed and integrated MongoDB database storage for managing customer engagement tasks and related user data.\n• Created an interactive dashboard to display, track, and update customer engagement tasks in real time.\n• Implemented a secure Logout feature using JWT token handling and cookie-based session management to enhance application security.",
+    skills: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT",
+      "Session Management"
+    ],
+    live: "https://taskflow-inky-theta.vercel.app",
+  }
+];
 
 export const education = [
   {

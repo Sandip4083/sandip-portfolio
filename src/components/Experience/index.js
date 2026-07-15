@@ -1,4 +1,13 @@
+import React from "react";
 import styled from "styled-components";
+import Timeline from "@mui/lab/Timeline";
+import TimelineConnector from "@mui/lab/TimelineConnector";
+import TimelineContent from "@mui/lab/TimelineContent";
+import TimelineDot from "@mui/lab/TimelineDot";
+import TimelineItem from "@mui/lab/TimelineItem";
+import TimelineSeparator from "@mui/lab/TimelineSeparator";
+import { experiences } from "../../data/constants";
+import ExperienceCard from "../Cards/ExperienceCard";
 
 const Container = styled.div`
   display: flex;
@@ -115,6 +124,51 @@ const ComingSoonCard = styled.div`
   }
 `;
 
+const TimelineSection = styled.div`
+  width: 100%;
+  max-width: 900px;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @media (max-width: 660px) {
+    align-items: flex-end;
+  }
+`;
+
+const StyledTimelineItem = styled(TimelineItem)`
+  &::before {
+    flex: 0;
+    padding: 0;
+  }
+`;
+
+const StyledTimelineDot = styled(TimelineDot)`
+  && {
+    background: linear-gradient(135deg, #00f5ff, #854ce6);
+    border: none;
+    box-shadow:
+      0 0 0 4px rgba(0, 245, 255, 0.15),
+      0 0 12px rgba(0, 245, 255, 0.3);
+    width: 14px;
+    height: 14px;
+    margin: 8px 0;
+  }
+`;
+
+const StyledTimelineConnector = styled(TimelineConnector)`
+  && {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 245, 255, 0.4) 0%,
+      rgba(133, 76, 230, 0.4) 100%
+    );
+    width: 2px;
+    min-height: 30px;
+  }
+`;
+
 const Experience = () => {
   return (
     <Container id="experience">
@@ -126,16 +180,36 @@ const Experience = () => {
         <Desc>
           My professional journey and contributions to impactful projects.
         </Desc>
-        <ComingSoonCard>
-          <div className="icon">🚀</div>
-          <div className="title">Building Experience</div>
-          <div className="sub">
-            Currently focused on academic excellence at KIIT University and
-            personal projects. Professional work experience will be added here
-            soon.
-          </div>
-          <div className="badge">Actively seeking opportunities</div>
-        </ComingSoonCard>
+        {experiences && experiences.length > 0 ? (
+          <TimelineSection>
+            <Timeline>
+              {experiences.map((experience, index) => (
+                <StyledTimelineItem key={index}>
+                  <TimelineContent sx={{ py: "12px", px: 2 }}>
+                    <ExperienceCard experience={experience} />
+                  </TimelineContent>
+                  <TimelineSeparator>
+                    <StyledTimelineDot />
+                    {index !== experiences.length - 1 && (
+                      <StyledTimelineConnector />
+                    )}
+                  </TimelineSeparator>
+                </StyledTimelineItem>
+              ))}
+            </Timeline>
+          </TimelineSection>
+        ) : (
+          <ComingSoonCard>
+            <div className="icon">🚀</div>
+            <div className="title">Building Experience</div>
+            <div className="sub">
+              Currently focused on academic excellence at KIIT University and
+              personal projects. Professional work experience will be added here
+              soon.
+            </div>
+            <div className="badge">Actively seeking opportunities</div>
+          </ComingSoonCard>
+        )}
       </Wrapper>
     </Container>
   );

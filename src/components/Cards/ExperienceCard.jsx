@@ -1,4 +1,29 @@
 import styled from 'styled-components'
+import { FaExternalLinkAlt } from 'react-icons/fa'
+
+const LiveLink = styled.a`
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #00f5ff;
+    text-decoration: none;
+    margin-top: 10px;
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: rgba(0, 245, 255, 0.08);
+    border: 1px solid rgba(0, 245, 255, 0.22);
+    transition: all 0.25s ease;
+
+    &:hover {
+        background: rgba(0, 245, 255, 0.15);
+        border-color: rgba(0, 245, 255, 0.4);
+        box-shadow: 0 0 12px rgba(0, 245, 255, 0.15);
+        transform: translateY(-1px);
+    }
+`
 
 const Document = styled.img`
     display: none;
@@ -30,6 +55,7 @@ max-width: 100%;
 -webkit-line-clamp: 4;
 -webkit-box-orient: vertical;
 text-overflow: ellipsis;
+white-space: pre-wrap;
 `
 
 const Card = styled.div`
@@ -179,6 +205,11 @@ const ExperienceCard = ({ experience }) => {
                     </>
                 }
             </Description>
+            {experience.live && (
+                <LiveLink href={experience.live} target="_blank" rel="noopener noreferrer">
+                    <FaExternalLinkAlt size={11} /> Live Project
+                </LiveLink>
+            )}
             {experience.doc &&
                 <a href={experience.doc} target="new">
                     <Document src={experience.doc} />
