@@ -483,3 +483,114 @@ export const SocialIcon = styled.a`
     font-size: 17px;
   }
 `;
+
+/* ── Tech Marquee Strip ── */
+const scrollMarquee = keyframes`
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+`;
+
+export const MarqueeSection = styled.div`
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 26px 0;
+  background-color: ${({ theme }) => theme.bg};
+  background-image: radial-gradient(
+    ${({ theme }) =>
+      theme.isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(15, 23, 42, 0.08)"}
+      1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+  border-top: 1px solid ${({ theme }) => theme.divider};
+  border-bottom: 1px solid ${({ theme }) => theme.divider};
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+
+  &:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (max-width: 640px) {
+    padding: 20px 0;
+  }
+`;
+
+export const MarqueeTrack = styled.div`
+  display: flex;
+  width: max-content;
+  animation: ${scrollMarquee} 26s linear infinite;
+  will-change: transform;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+export const MarqueeGroup = styled.div`
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 56px;
+  padding-right: 56px;
+
+  @media (max-width: 640px) {
+    gap: 36px;
+    padding-right: 36px;
+  }
+`;
+
+export const MarqueeItem = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: 0.2px;
+  color: ${({ theme }) =>
+    theme.isDark ? "rgba(226, 232, 240, 0.58)" : "rgba(51, 65, 85, 0.72)"};
+  white-space: nowrap;
+  user-select: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+  cursor: default;
+
+  svg {
+    font-size: 24px;
+    flex-shrink: 0;
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+
+  &:hover {
+    color: ${({ theme }) => theme.text_primary};
+    transform: translateY(-1px);
+
+    svg {
+      color: ${({ $color }) => $color};
+      transform: scale(1.1);
+    }
+  }
+
+  @media (max-width: 640px) {
+    font-size: 15px;
+    gap: 8px;
+
+    svg {
+      font-size: 20px;
+    }
+  }
+`;

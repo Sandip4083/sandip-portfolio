@@ -5,7 +5,14 @@ import {
   FaFacebookF,
   FaTwitter,
   FaInstagram,
+  FaReact,
+  FaHtml5,
+  FaCss3Alt,
+  FaJs,
+  FaNodeJs,
+  FaPython,
 } from "react-icons/fa";
+import { SiTypescript, SiMysql, SiMongodb } from "react-icons/si";
 import { HiDocumentText } from "react-icons/hi";
 import { MdEmail } from "react-icons/md";
 import Typewriter from "typewriter-effect";
@@ -21,6 +28,10 @@ import {
   Img,
   ImgInner,
   ImgWrapper,
+  MarqueeGroup,
+  MarqueeItem,
+  MarqueeSection,
+  MarqueeTrack,
   NameHighlight,
   ResumeButton,
   SecondaryButton,
@@ -33,6 +44,18 @@ import {
   TextLoop,
   Title,
 } from "./HeroStyle";
+
+const MARQUEE_TECHS = [
+  { name: "React Js", icon: FaReact, color: "#61dafb" },
+  { name: "HTML", icon: FaHtml5, color: "#e34f26" },
+  { name: "CSS", icon: FaCss3Alt, color: "#1572b6" },
+  { name: "JavaScript", icon: FaJs, color: "#f7df1e" },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178c6" },
+  { name: "Node Js", icon: FaNodeJs, color: "#339933" },
+  { name: "Python", icon: FaPython, color: "#3776ab" },
+  { name: "MySQL", icon: SiMysql, color: "#00758f" },
+  { name: "MongoDB", icon: SiMongodb, color: "#47a248" },
+];
 
 const HeroSection = () => {
   // 🔥 Real-time data fetching from constants
@@ -175,6 +198,22 @@ const HeroSection = () => {
           </HeroRightContainer>
         </HeroInnerContainer>
       </HeroContainer>
+
+      {/* ---- Scrolling Tech Strip ---- */}
+      <MarqueeSection aria-label="Core Technologies">
+        <MarqueeTrack className="marquee-track">
+          {[0, 1].map((dup) => (
+            <MarqueeGroup key={dup} aria-hidden={dup === 1}>
+              {MARQUEE_TECHS.map(({ name, icon: Icon, color }) => (
+                <MarqueeItem key={`${dup}-${name}`} $color={color}>
+                  <Icon />
+                  <span>{name}</span>
+                </MarqueeItem>
+              ))}
+            </MarqueeGroup>
+          ))}
+        </MarqueeTrack>
+      </MarqueeSection>
     </div>
   );
 };
