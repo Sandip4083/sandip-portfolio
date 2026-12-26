@@ -17,19 +17,22 @@ export const Nav = styled.div`
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   height: 72px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1rem;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
   border-bottom: 1px solid ${({ theme }) => theme.primary_border};
   box-shadow: ${({ theme }) => theme.shadow_nav};
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   animation: ${slideDown} 0.5s ease-out;
 
-  @media (max-width: 960px) {
+  @media (max-width: 900px) {
     height: 64px;
   }
 `;
@@ -88,7 +91,7 @@ export const NavItems = styled.ul`
   padding: 0;
   list-style: none;
 
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 900px) {
     display: none;
   }
 `;
@@ -103,6 +106,12 @@ export const NavLink = styled.a`
   position: relative;
   padding: 6px 14px;
   border-radius: 8px;
+  white-space: nowrap;
+
+  @media screen and (max-width: 1080px) {
+    padding: 6px 10px;
+    font-size: 0.88rem;
+  }
 
   &::after {
     content: "";
@@ -210,7 +219,7 @@ export const ButtonContainer = styled.div`
   gap: 10px;
   min-width: 170px;
 
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 900px) {
     display: none;
   }
 `;
@@ -220,7 +229,7 @@ export const MobileActions = styled.div`
   align-items: center;
   gap: 8px;
 
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 900px) {
     display: flex;
   }
 `;
@@ -238,7 +247,7 @@ export const MobileIcon = styled.div`
     background: rgba(133, 76, 230, 0.1);
   }
 
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 900px) {
     display: flex;
     align-items: center;
     justify-content: center;

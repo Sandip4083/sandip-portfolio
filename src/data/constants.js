@@ -268,7 +268,7 @@ export const projects = [
     title: " TaskFlow-Customer Engagement – Web App",
     date: "Dec 2025 – Jun 2026",
     description:
-      "A production-grade, full-stack Kanban task management platform for modern teams.Organize projects, drag-and-drop tasks, track analytics, and collaborate — all with a premium UI.",
+      "A production-grade, full-stack Kanban task management platform for modern teams. Organize projects, drag-and-drop tasks, track analytics, and collaborate — all with a premium UI.",
     image: TaskflowLogo,
     tags: ["JS", "React", "TypeScript", "NestJS", "MongoDB"],
     category: "web app",

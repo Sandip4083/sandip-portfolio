@@ -1,0 +1,15 @@
+{
+  "short_name": "Sandip Portfolio",
+  "name": "Sandip Kumar Sah - Developer Portfolio",
+  "icons": [
+    {
+      "src": "sandip.jpg",
+      "type": "image/jpeg",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#7c3aed",
+  "background_color": "#f5f7fb"
+}

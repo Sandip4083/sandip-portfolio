@@ -40,8 +40,13 @@ const GlobalStyle = createGlobalStyle`
 const Body = styled.div`
   background-color: ${({ theme }) => theme.bg};
   width: 100%;
-  overflow-x: hidden;
+  padding-top: 72px;
+  overflow-x: clip;
   transition: background-color 0.3s ease;
+
+  @media (max-width: 900px) {
+    padding-top: 64px;
+  }
 `;
 
 const Wrapper = styled.div`

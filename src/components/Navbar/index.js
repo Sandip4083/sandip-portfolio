@@ -51,7 +51,7 @@ const Navbar = ({ darkMode, onToggleTheme }) => {
   // Close mobile menu on resize
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth > 768) setIsOpen(false);
+      if (window.innerWidth > 900) setIsOpen(false);
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -77,7 +77,19 @@ const Navbar = ({ darkMode, onToggleTheme }) => {
           >
             {darkMode ? <FaSun /> : <FaMoon />}
           </ThemeToggleButton>
-          <MobileIcon onClick={() => setIsOpen(!isOpen)}>
+          <MobileIcon
+            role="button"
+            tabIndex={0}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen(!isOpen)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setIsOpen((prev) => !prev);
+              }
+            }}
+          >
             {isOpen ? <FaTimes /> : <FaBars />}
           </MobileIcon>
         </MobileActions>

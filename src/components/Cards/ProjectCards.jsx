@@ -23,6 +23,14 @@ const CardSlot = styled.div`
   width: 100%;
   height: 338px;
   z-index: 1;
+  --pc-text: ${({ theme }) => (theme.isDark ? "#F2F3F4" : "#0f172a")};
+  --pc-text-sec: ${({ theme }) => (theme.isDark ? "#a5a9c0" : "#334155")};
+  --pc-border-hover: ${({ theme }) =>
+    theme.isDark ? "rgba(133, 76, 230, 0.45)" : "rgba(124, 58, 237, 0.35)"};
+  --pc-shadow-hover: ${({ theme }) =>
+    theme.isDark
+      ? "0 24px 54px rgba(0, 0, 0, 0.72), 0 0 28px rgba(133, 76, 230, 0.22)"
+      : "0 22px 50px rgba(15, 23, 42, 0.18), 0 4px 14px rgba(124, 58, 237, 0.12)"};
 
   &:hover,
   &:focus-within {
@@ -67,11 +75,8 @@ const Card = styled.article`
     left: -12px;
     right: -12px;
     min-height: calc(100% + 10px);
-    border-color: ${({ theme }) => theme.primary_border};
-    box-shadow: ${({ theme }) =>
-      theme.isDark
-        ? "0 24px 54px rgba(0, 0, 0, 0.72), 0 0 28px rgba(133, 76, 230, 0.22)"
-        : "0 22px 50px rgba(15, 23, 42, 0.18), 0 4px 14px rgba(124, 58, 237, 0.12)"};
+    border-color: var(--pc-border-hover);
+    box-shadow: var(--pc-shadow-hover);
   }
 
   @media (max-width: 520px) {
@@ -231,25 +236,25 @@ const DateRow = styled.div`
 const Description = styled.p`
   font-size: 12.2px;
   line-height: 1.5;
-  color: ${({ theme }) => theme.text_secondary};
+  color: var(--pc-text-sec);
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition:
-    font-size 0.22s ease,
-    color 0.22s ease;
+  opacity: 1;
+  transition: font-size 0.22s ease;
 
   ${CardSlot}:hover &,
   ${CardSlot}:focus-within & {
     font-size: 12.8px;
     line-height: 1.6;
-    color: ${({ theme }) => theme.text_primary};
+    color: var(--pc-text);
     -webkit-line-clamp: unset;
     display: block;
     overflow: visible;
+    opacity: 1;
   }
 `;
 

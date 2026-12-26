@@ -366,6 +366,7 @@ export const StatsRow = styled.div`
   border: 1px solid ${({ theme }) => theme.border_subtle};
   border-radius: 16px;
   width: fit-content;
+  max-width: 100%;
   overflow: hidden;
   box-shadow: ${({ theme }) => (theme.isDark ? "none" : theme.shadow_card)};
 
@@ -381,6 +382,10 @@ export const StatItem = styled.div`
   gap: 2px;
   padding: 14px 28px;
   position: relative;
+
+  @media (max-width: 400px) {
+    padding: 10px 14px;
+  }
 
   &:not(:last-child)::after {
     content: "";

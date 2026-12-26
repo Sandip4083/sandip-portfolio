@@ -368,6 +368,10 @@ const TilesGrid = styled.div`
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
+
+  @media (max-width: 360px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 `;
 
 const SkillTile = styled.button`
@@ -417,6 +421,7 @@ const SkillTile = styled.button`
     color: ${({ $active, theme }) =>
       $active ? theme.text_primary : theme.text_secondary};
     line-height: 1.25;
+    overflow-wrap: break-word;
   }
 
   &:hover {

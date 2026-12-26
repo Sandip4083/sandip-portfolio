@@ -216,6 +216,8 @@ const NavLink = styled.a`
   align-items: center;
   gap: 7px;
   width: fit-content;
+  max-width: 100%;
+  word-break: break-word;
 
   &:hover {
     color: ${({ theme }) => theme.accent_cyan};
@@ -244,6 +246,8 @@ const CtaLink = styled.a`
   align-items: center;
   gap: 7px;
   width: fit-content;
+  max-width: 100%;
+  word-break: break-word;
   margin-top: 4px;
   padding: 8px 16px;
   border-radius: 10px;

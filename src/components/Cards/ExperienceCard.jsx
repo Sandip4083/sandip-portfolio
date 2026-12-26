@@ -232,7 +232,7 @@ const SkillPills = styled.div`
   align-items: center;
   gap: 7px;
   flex: 1;
-  min-width: 220px;
+  min-width: 0;
 `;
 
 const SkillPill = styled.span`

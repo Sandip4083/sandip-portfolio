@@ -20,7 +20,7 @@ const Container = styled.div`
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 700px;
+    width: min(700px, 90%);
     height: 1px;
     background: linear-gradient(
       90deg,
