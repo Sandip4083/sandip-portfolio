@@ -40,8 +40,8 @@ const Wrapper = styled.div`
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 1350px;
-  gap: 16px;
+  max-width: 1180px;
+  gap: 14px;
   z-index: 1;
 `;
 
@@ -55,15 +55,21 @@ const SectionLabel = styled.div`
   border: 1px solid ${({ theme }) => theme.primary_border};
   padding: 5px 18px;
   border-radius: 100px;
+  align-self: flex-start;
+
+  @media (max-width: 900px) {
+    align-self: center;
+  }
 `;
 
 const Title = styled.h2`
-  font-size: clamp(32px, 4vw, 46px);
-  text-align: center;
+  font-size: clamp(32px, 4vw, 44px);
+  text-align: left;
+  align-self: flex-start;
   font-weight: 800;
   color: ${({ theme }) => theme.text_primary};
   font-family: "Space Grotesk", "Inter", sans-serif;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.6px;
   margin: 0;
   line-height: 1.15;
 
@@ -78,6 +84,11 @@ const Title = styled.h2`
     background-clip: text;
   }
 
+  @media (max-width: 900px) {
+    text-align: center;
+    align-self: center;
+  }
+
   @media (max-width: 640px) {
     font-size: clamp(26px, 7vw, 36px);
   }
@@ -85,23 +96,34 @@ const Title = styled.h2`
 
 const Desc = styled.p`
   font-size: 15.5px;
-  text-align: center;
-  max-width: 480px;
+  text-align: left;
+  align-self: flex-start;
+  max-width: 560px;
   color: ${({ theme }) => theme.text_secondary};
-  line-height: 1.7;
+  line-height: 1.65;
   margin: 0;
+
+  @media (max-width: 900px) {
+    text-align: center;
+    align-self: center;
+  }
 `;
 
 const FilterBar = styled.div`
   display: flex;
   gap: 6px;
-  margin-top: 24px;
+  margin-top: 20px;
   flex-wrap: wrap;
   justify-content: center;
+  align-self: flex-start;
   background: ${({ theme }) => theme.surface_subtle};
   border: 1px solid ${({ theme }) => theme.border_subtle};
   border-radius: 14px;
   padding: 5px;
+
+  @media (max-width: 900px) {
+    align-self: center;
+  }
 `;
 
 const FilterBtn = styled.button`
@@ -136,13 +158,25 @@ const FilterBtn = styled.button`
 `;
 
 const CardContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 22px;
-  flex-wrap: wrap;
-  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+  margin-top: 24px;
   width: 100%;
+
+  @media (max-width: 1120px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 820px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
 const BottomCTA = styled.div`

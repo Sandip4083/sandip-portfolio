@@ -99,6 +99,23 @@ export const skills = [
         image:
           "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
       },
+    ],
+  },
+  {
+    title: "AI Tools",
+    skills: [
+      {
+        name: "ChatGPT",
+        image: "",
+      },
+      {
+        name: "Claude",
+        image: "",
+      },
+      {
+        name: "Antigravity",
+        image: "",
+      },
       {
         name: "VS Code",
         image: "https://code.visualstudio.com/assets/branding/code-stable.png",

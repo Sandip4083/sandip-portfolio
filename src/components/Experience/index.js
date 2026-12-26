@@ -29,8 +29,8 @@ const Wrapper = styled.div`
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 860px;
-  gap: 16px;
+  max-width: 1180px;
+  gap: 14px;
   z-index: 1;
 `;
 
@@ -44,15 +44,21 @@ const SectionLabel = styled.div`
   border: 1px solid ${({ theme }) => theme.accent_cyan_border};
   padding: 6px 18px;
   border-radius: 100px;
+  align-self: flex-start;
+
+  @media (max-width: 900px) {
+    align-self: center;
+  }
 `;
 
 const Title = styled.h2`
-  font-size: clamp(36px, 4vw, 48px);
-  text-align: center;
+  font-size: clamp(32px, 4vw, 44px);
+  text-align: left;
+  align-self: flex-start;
   font-weight: 800;
   color: ${({ theme }) => theme.text_primary};
   font-family: "Space Grotesk", "Inter", sans-serif;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.6px;
   margin: 0;
 
   span {
@@ -65,15 +71,26 @@ const Title = styled.h2`
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  @media (max-width: 900px) {
+    text-align: center;
+    align-self: center;
+  }
 `;
 
 const Desc = styled.p`
-  font-size: 16px;
-  text-align: center;
-  max-width: 500px;
+  font-size: 15.5px;
+  text-align: left;
+  align-self: flex-start;
+  max-width: 560px;
   color: ${({ theme }) => theme.text_secondary};
-  line-height: 1.7;
+  line-height: 1.65;
   margin: 0;
+
+  @media (max-width: 900px) {
+    text-align: center;
+    align-self: center;
+  }
 `;
 
 const ComingSoonCard = styled.div`
@@ -131,19 +148,20 @@ const ComingSoonCard = styled.div`
 
 const TimelineSection = styled.div`
   width: 100%;
-  max-width: 900px;
-  margin-top: 40px;
+  max-width: 1180px;
+  margin-top: 24px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-
-  @media (max-width: 660px) {
-    align-items: flex-end;
-  }
+  align-items: stretch;
 `;
 
 const StyledTimelineItem = styled(TimelineItem)`
+  width: 100%;
+  min-height: 0;
+
   &::before {
+    display: none;
+    content: none;
     flex: 0;
     padding: 0;
   }
@@ -158,7 +176,7 @@ const StyledTimelineDot = styled(TimelineDot)`
       0 0 12px rgba(0, 245, 255, 0.3);
     width: 14px;
     height: 14px;
-    margin: 8px 0;
+    margin: 26px 0 8px;
   }
 `;
 
@@ -187,18 +205,26 @@ const Experience = () => {
         </Desc>
         {experiences && experiences.length > 0 ? (
           <TimelineSection>
-            <Timeline>
+            <Timeline sx={{ width: "100%", p: 0, m: 0 }}>
               {experiences.map((experience, index) => (
                 <StyledTimelineItem key={index}>
-                  <TimelineContent sx={{ py: "12px", px: 2 }}>
-                    <ExperienceCard experience={experience} />
-                  </TimelineContent>
                   <TimelineSeparator>
                     <StyledTimelineDot />
                     {index !== experiences.length - 1 && (
                       <StyledTimelineConnector />
                     )}
                   </TimelineSeparator>
+                  <TimelineContent
+                    sx={{
+                      py: "8px",
+                      pl: { xs: 1.5, sm: 2.5 },
+                      pr: 0,
+                      flex: 1,
+                      minWidth: 0,
+                    }}
+                  >
+                    <ExperienceCard experience={experience} />
+                  </TimelineContent>
                 </StyledTimelineItem>
               ))}
             </Timeline>

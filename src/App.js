@@ -7,6 +7,7 @@ import styled, {
 } from "styled-components";
 import "./App.css";
 import Certificates from "./components/Certificates";
+import GitHubProfile from "./components/GitHubProfile";
 import Contact from "./components/Contact";
 import Education from "./components/Education";
 import Experience from "./components/Experience";
@@ -147,6 +148,7 @@ function App() {
           <Wrapper>
             <Education />
             <Certificates />
+            <GitHubProfile />
             <Contact />
           </Wrapper>
           <Footer />

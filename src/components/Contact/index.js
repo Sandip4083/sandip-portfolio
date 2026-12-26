@@ -28,8 +28,8 @@ const Wrapper = styled.div`
   align-items: center;
   flex-direction: column;
   width: 100%;
-  max-width: 1100px;
-  gap: 16px;
+  max-width: 1180px;
+  gap: 14px;
   z-index: 1;
 `;
 
@@ -43,15 +43,21 @@ const SectionLabel = styled.div`
   border: 1px solid ${({ theme }) => theme.accent_emerald_border};
   padding: 6px 18px;
   border-radius: 100px;
+  align-self: flex-start;
+
+  @media (max-width: 900px) {
+    align-self: center;
+  }
 `;
 
 const Title = styled.h2`
-  font-size: clamp(36px, 4vw, 48px);
-  text-align: center;
+  font-size: clamp(32px, 4vw, 44px);
+  text-align: left;
+  align-self: flex-start;
   font-weight: 800;
   color: ${({ theme }) => theme.text_primary};
   font-family: "Space Grotesk", "Inter", sans-serif;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.6px;
   margin: 0;
 
   span {
@@ -64,15 +70,26 @@ const Title = styled.h2`
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  @media (max-width: 900px) {
+    text-align: center;
+    align-self: center;
+  }
 `;
 
 const Desc = styled.p`
-  font-size: 16px;
-  text-align: center;
-  max-width: 500px;
+  font-size: 15.5px;
+  text-align: left;
+  align-self: flex-start;
+  max-width: 560px;
   color: ${({ theme }) => theme.text_secondary};
   margin: 0;
-  line-height: 1.7;
+  line-height: 1.65;
+
+  @media (max-width: 900px) {
+    text-align: center;
+    align-self: center;
+  }
 `;
 
 const ContactForm = styled.form`
