@@ -40,6 +40,7 @@ import {
   Span,
   StatItem,
   StatsRow,
+  StatusPill,
   SubTitle,
   TextLoop,
   Title,
@@ -194,6 +195,7 @@ const HeroSection = () => {
               <ImgInner>
                 <Img src={HeroImg} alt={Bio.name} />
               </ImgInner>
+              <StatusPill>Open to Work</StatusPill>
             </ImgWrapper>
           </HeroRightContainer>
         </HeroInnerContainer>

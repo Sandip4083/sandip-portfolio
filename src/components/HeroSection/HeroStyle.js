@@ -6,15 +6,15 @@ const fadeUp = keyframes`
   to   { opacity: 1; transform: translateY(0); }
 `;
 
-const rotateRing = keyframes`
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-`;
-
 const colorShift = keyframes`
   0%   { background-position: 0%   50%; }
   50%  { background-position: 100% 50%; }
   100% { background-position: 0%   50%; }
+`;
+
+const pulseDot = keyframes`
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  50%      { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
 `;
 
 /* ── Layout ── */
@@ -23,7 +23,7 @@ export const HeroContainer = styled.div`
   justify-content: center;
   align-items: center;
   position: relative;
-  padding: 13px 40px 80px;
+  padding: 28px 40px 80px;
   background:
     radial-gradient(
       ellipse 80% 60% at 50% -10%,
@@ -112,87 +112,144 @@ export const HeroRightContainer = styled.div`
   }
 `;
 
-/* ── Image ── */
+/* ── Image (Recruiter-friendly rounded studio portrait) ── */
 export const ImgWrapper = styled.div`
   position: relative;
-  width: clamp(260px, 30vw, 360px);
-  height: clamp(260px, 30vw, 360px);
+  width: clamp(250px, 26vw, 330px);
+  height: clamp(290px, 30vw, 385px);
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 50%;
-  transition: transform 0.4s ease;
+  animation: ${fadeUp} 0.6s ease-out 0.15s both;
 
-  /* Outer pulsing glow aura */
+  /* Subtle offset architectural accent frame */
   &::before {
     content: "";
     position: absolute;
-    inset: -14px;
-    border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      #00f5ff,
-      #854ce6,
-      #ff006e,
-      #fbbf24,
-      #00f5ff
-    );
-    animation: ${rotateRing} 5s linear infinite;
+    inset: 0;
+    transform: translate(14px, 14px);
+    border-radius: 28px;
+    border: 1.5px solid
+      ${({ theme }) =>
+        theme.isDark ? "rgba(133, 76, 230, 0.45)" : "rgba(124, 58, 237, 0.28)"};
+    background: ${({ theme }) =>
+      theme.isDark
+        ? "linear-gradient(135deg, rgba(133, 76, 230, 0.12), rgba(0, 245, 255, 0.06))"
+        : "linear-gradient(135deg, rgba(124, 58, 237, 0.07), rgba(8, 145, 178, 0.06))"};
     z-index: 0;
-    filter: blur(1px);
+    transition: transform 0.35s ease, border-color 0.35s ease;
   }
 
-  /* Dark/Light gap ring between gradient and image */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    background: ${({ theme }) => theme.bg};
-    z-index: 1;
-    box-shadow: inset 0 0 20px rgba(133, 76, 230, 0.15);
-    transition: background 0.3s ease;
-  }
-
-  &:hover {
-    transform: scale(1.03);
+  &:hover::before {
+    transform: translate(9px, 9px);
+    border-color: ${({ theme }) =>
+      theme.isDark ? "rgba(0, 245, 255, 0.5)" : "rgba(8, 145, 178, 0.42)"};
   }
 
   @media (max-width: 960px) {
-    width: clamp(200px, 42vw, 280px);
-    height: clamp(200px, 42vw, 280px);
+    width: clamp(220px, 44vw, 280px);
+    height: clamp(255px, 51vw, 325px);
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 640px) {
+    &::before {
+      transform: translate(10px, 10px);
+    }
   }
 `;
 
 export const ImgInner = styled.div`
   position: relative;
-  z-index: 2;
-  width: calc(100% - 12px);
-  height: calc(100% - 12px);
-  border-radius: 50%;
-  background: ${({ theme }) => theme.bg};
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  border-radius: 28px;
+  background: ${({ theme }) => (theme.isDark ? "#131325" : "#ffffff")};
+  border: 1px solid
+    ${({ theme }) =>
+      theme.isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(15, 23, 42, 0.09)"};
+  box-shadow: ${({ theme }) =>
+    theme.isDark
+      ? "0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(133, 76, 230, 0.16)"
+      : "0 20px 50px rgba(15, 23, 42, 0.12), 0 4px 14px rgba(15, 23, 42, 0.06)"};
   overflow: hidden;
-  box-shadow:
-    0 0 30px rgba(133, 76, 230, 0.15),
-    0 0 60px rgba(0, 245, 255, 0.05);
-  transition: background 0.3s ease;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+
+  ${ImgWrapper}:hover & {
+    transform: translateY(-4px);
+    box-shadow: ${({ theme }) =>
+      theme.isDark
+        ? "0 30px 70px rgba(0, 0, 0, 0.65), 0 0 48px rgba(133, 76, 230, 0.24)"
+        : "0 26px 60px rgba(15, 23, 42, 0.16), 0 8px 20px rgba(124, 58, 237, 0.1)"};
+  }
 `;
 
 export const Img = styled.img`
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: 21px;
   object-fit: cover;
+  object-position: center top;
+  display: block;
   transition:
     transform 0.5s ease,
-    filter 0.4s ease;
+    filter 0.35s ease;
 
-  &:hover {
-    transform: scale(1.06);
-    filter: brightness(1.08);
+  ${ImgWrapper}:hover & {
+    transform: scale(1.03);
+    filter: brightness(1.03);
+  }
+`;
+
+export const StatusPill = styled.div`
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 100px;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: ${({ theme }) => theme.text_primary};
+  background: ${({ theme }) =>
+    theme.isDark ? "rgba(17, 17, 32, 0.94)" : "rgba(255, 255, 255, 0.96)"};
+  border: 1px solid
+    ${({ theme }) =>
+      theme.isDark ? "rgba(16, 185, 129, 0.35)" : "rgba(16, 185, 129, 0.3)"};
+  box-shadow: ${({ theme }) =>
+    theme.isDark
+      ? "0 8px 24px rgba(0, 0, 0, 0.45)"
+      : "0 8px 24px rgba(15, 23, 42, 0.12)"};
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: ${pulseDot} 2.2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    font-size: 11.5px;
+    padding: 6px 14px;
+    bottom: -12px;
   }
 `;
 
