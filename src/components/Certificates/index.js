@@ -207,7 +207,12 @@ const Certificates = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <CertificateImage src={item.image} alt={item.name} />
+                    <CertificateImage
+                      src={item.image}
+                      alt={item.name}
+                      loading="eager"
+                      decoding="async"
+                    />
                     {item.name}
                     <CertBadge>View</CertBadge>
                   </CertificateItem>

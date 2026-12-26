@@ -1,10 +1,10 @@
-import KIITLogo from "../images/KIIT-logo.png";
-import SmartLogo from "../images/smart.png";
-import KidsLogo from "../images/kids.png";
-import TaskflowLogo from "../images/Taskflow.png";
-import KIITGOLogo from "../images/KIITGO_logo.png";
-import SilentPingLogo from "../images/SilentPing_logo.png";
-import CurroXLogo from "../images/CurroX_logo.png";
+import KIITLogo from "../images/KIIT-logo.webp";
+import SmartLogo from "../images/smart.webp";
+import KidsLogo from "../images/kids.webp";
+import TaskflowLogo from "../images/Taskflow.webp";
+import KIITGOLogo from "../images/KIITGO_logo.webp";
+import SilentPingLogo from "../images/SilentPing_logo.webp";
+import CurroXLogo from "../images/CurroX_logo.webp";
 
 export const Bio = {
   name: "Sandip Kumar Sah",
@@ -310,6 +310,7 @@ export const projects = [
     About: "https://sandip4083.github.io/silentping-app/",
     Live: "https://silentping-app.vercel.app/",
   },
+  /*
   {
     id: 102,
     title: "DIABETES CARE AI",
@@ -351,6 +352,7 @@ export const projects = [
     About: "https://github.com/Sandip4083/snake-ai#readme",
     Live: "https://snake-ai-w4ta.onrender.com",
   },
+  */
   {
     id: 105,
     title: "CurroX - Currency Converter",

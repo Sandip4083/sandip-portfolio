@@ -185,7 +185,12 @@ const ExperienceCard = ({ experience }) => {
     return (
         <Card>
             <Top>
-                <Image src={experience.img} />
+                <Image
+                    src={experience.img}
+                    alt={experience.company}
+                    loading="eager"
+                    decoding="async"
+                />
                 <Body>
                     <Role>{experience.role}</Role>
                     <Company>{experience.company}</Company>

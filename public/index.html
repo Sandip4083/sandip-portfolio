@@ -4,7 +4,24 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/sandip.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f5f7fb" />
+
+    <!-- Speed up external logo & image CDNs -->
+    <link rel="preconnect" href="https://www.svgrepo.com" crossorigin />
+    <link rel="preconnect" href="https://github.com" crossorigin />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.worldvectorlogo.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.w3.org" />
+    <link rel="dns-prefetch" href="https://upload.wikimedia.org" />
+    <link rel="dns-prefetch" href="https://cdn-icons-png.flaticon.com" />
+    <link rel="dns-prefetch" href="https://pngimg.com" />
+    <link rel="dns-prefetch" href="https://encrypted-tbn0.gstatic.com" />
+    <link rel="dns-prefetch" href="https://code.visualstudio.com" />
+    <link rel="dns-prefetch" href="https://developer.android.com" />
+    <link rel="dns-prefetch" href="https://github.githubassets.com" />
+    <link rel="dns-prefetch" href="https://i.pinimg.com" />
+    <link rel="dns-prefetch" href="https://logowik.com" />
+    <link rel="dns-prefetch" href="https://cdn-images-1.medium.com" />
 
     <!-- Basic SEO -->
     <meta
@@ -45,7 +62,14 @@
 
     <title>Sandip Kumar Sah</title>
   </head>
-  <body>
+  <body style="background-color: #f5f7fb;">
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
+          document.body.style.backgroundColor = "#0a0a14";
+        }
+      } catch (e) {}
+    </script>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
   </body>

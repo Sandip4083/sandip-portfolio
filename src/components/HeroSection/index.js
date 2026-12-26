@@ -17,7 +17,7 @@ import { HiDocumentText } from "react-icons/hi";
 import { MdEmail } from "react-icons/md";
 import Typewriter from "typewriter-effect";
 import { Bio, projects, skills, certificates } from "../../data/constants";
-import HeroImg from "../../images/sandip.jpg";
+import HeroImg from "../../images/sandip.webp";
 import {
   ButtonGroup,
   GreetingTag,
@@ -193,7 +193,12 @@ const HeroSection = () => {
           <HeroRightContainer>
             <ImgWrapper>
               <ImgInner>
-                <Img src={HeroImg} alt={Bio.name} />
+                <Img
+                  src={HeroImg}
+                  alt={Bio.name}
+                  loading="eager"
+                  decoding="sync"
+                />
               </ImgInner>
               <StatusPill>Open to Work</StatusPill>
             </ImgWrapper>

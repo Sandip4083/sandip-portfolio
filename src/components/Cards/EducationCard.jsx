@@ -150,7 +150,12 @@ const EducationCard = ({ education }) => {
   return (
     <Card>
       <Top>
-        <Image src={education.img} alt={education.school} />
+        <Image
+          src={education.img}
+          alt={education.school}
+          loading="eager"
+          decoding="async"
+        />
         <Body>
           <Name>{education.school}</Name>
           <Degree>{education.degree}</Degree>

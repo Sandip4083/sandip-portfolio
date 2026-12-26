@@ -105,9 +105,9 @@ function App() {
   const [darkMode, setDarkMode] = useState(() => {
     try {
       const saved = localStorage.getItem("portfolio-theme");
-      return saved ? saved === "dark" : true;
+      return saved ? saved === "dark" : false;
     } catch {
-      return true;
+      return false;
     }
   });
   const [showTop, setShowTop] = useState(false);

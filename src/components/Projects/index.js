@@ -192,6 +192,10 @@ const FILTERS = [
 const Projects = () => {
   const [toggle, setToggle] = useState("all");
 
+  const visibleFilters = FILTERS.filter(
+    ({ value }) => value === "all" || projects.some((p) => p.category === value)
+  );
+
   const filtered =
     toggle === "all" ? projects : projects.filter((p) => p.category === toggle);
 
@@ -208,7 +212,7 @@ const Projects = () => {
         </Desc>
 
         <FilterBar>
-          {FILTERS.map(({ label, value }) => (
+          {visibleFilters.map(({ label, value }) => (
             <FilterBtn
               key={value}
               active={toggle === value}

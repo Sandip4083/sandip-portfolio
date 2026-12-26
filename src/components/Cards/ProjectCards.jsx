@@ -233,7 +233,13 @@ const ProjectCards = ({ project }) => {
     <Card>
 
       <ImageWrapper>
-        <Image src={project.image} alt={project.title} isLogo={project.isLogo} />
+        <Image
+          src={project.image}
+          alt={project.title}
+          isLogo={project.isLogo}
+          loading="eager"
+          decoding="async"
+        />
         <ImageBottomGradient />
 
         <BadgeRow>

@@ -200,7 +200,12 @@ const Skills = () => {
               <SkillList>
                 {skill.skills.map((item, idx) => (
                   <SkillItem key={idx}>
-                    <SkillImage src={item.image} alt={item.name} />
+                    <SkillImage
+                      src={item.image}
+                      alt={item.name}
+                      loading="eager"
+                      decoding="async"
+                    />
                     {item.name}
                   </SkillItem>
                 ))}
