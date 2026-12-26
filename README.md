@@ -51,5 +51,5 @@ I'm a motivated and adaptable individual, passionate about learning and committe
 
 ## 🤝 Connect With Me
 - **GitHub:** [Sandip4083](https://github.com/Sandip4083)
-- **LinkedIn:** [Sandip Kumar Sah](https://www.linkedin.com/in/sandip-kumar-sah98/)
+- **LinkedIn:** [Sandip Kumar Sah](https://www.linkedin.com/in/Sandip4083)
 - **Portfolio:** [Visit Website](https://Sandip4083.github.io/sandip-portfolio)

@@ -12,8 +12,9 @@ export const Bio = {
   description:
     "I'm a motivated and adaptable individual, passionate about learning and committed to delivering quality results with a positive, growth-oriented mindset.",
   github: "https://github.com/Sandip4083",
+  email: "sandipcloud26@gmail.com",
   resume: "https://sandip4083.github.io/Sandip_Resume/",
-  linkedin: "https://www.linkedin.com/in/sandip-kumar-sah98/",
+  linkedin: "https://www.linkedin.com/in/Sandip4083",
   insta: "https://www.instagram.com/sandip.083?igsh=MXdjaTdmOG13bDh6Nw==",
   facebook: "https://www.facebook.com/sandip.kr.566?mibextid=ZbWKwL",
   twitter: "https://x.com/sandip4083",

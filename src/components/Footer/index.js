@@ -3,7 +3,9 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import TwitterIcon from "@mui/icons-material/Twitter";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import FacebookIcon from "@mui/icons-material/Facebook";
-import EmailIcon from "@mui/icons-material/Email";
+import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import styled, { keyframes } from "styled-components";
 import { Bio } from "../../data/constants";
 
@@ -20,6 +22,7 @@ const FooterContainer = styled.footer`
   overflow: hidden;
   transition: background 0.3s ease;
 
+  /* Crisp subtle accent hairline at top */
   &::before {
     content: "";
     position: absolute;
@@ -29,55 +32,42 @@ const FooterContainer = styled.footer`
     height: 2px;
     background: linear-gradient(
       90deg,
-      #854ce6,
-      #00f5ff,
-      #ff006e,
-      #fbbf24,
-      #854ce6
+      transparent 0%,
+      ${({ theme }) => theme.accent_cyan} 25%,
+      ${({ theme }) => theme.primary} 55%,
+      ${({ theme }) => theme.accent_pink} 80%,
+      transparent 100%
     );
-    background-size: 300% 100%;
-    animation: ${shimmer} 6s ease infinite;
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 120px;
-    background: radial-gradient(
-      ellipse,
-      rgba(133, 76, 230, 0.08),
-      transparent 70%
-    );
-    pointer-events: none;
   }
 `;
 
 const FooterInner = styled.div`
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 56px 40px 0;
+  padding: 48px 24px 0;
   position: relative;
   z-index: 1;
 
   @media (max-width: 640px) {
-    padding: 44px 24px 0;
+    padding: 40px 20px 0;
   }
 `;
 
 const TopSection = styled.div`
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 48px;
-  padding-bottom: 40px;
+  grid-template-columns: 1.5fr 1fr 1.05fr;
+  gap: 44px;
+  padding-bottom: 36px;
   border-bottom: 1px solid ${({ theme }) => theme.divider};
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
     gap: 32px;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 28px;
     text-align: center;
   }
 `;
@@ -85,45 +75,52 @@ const TopSection = styled.div`
 const BrandCol = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 640px) {
     align-items: center;
   }
 `;
 
 const Logo = styled.h2`
   font-weight: 800;
-  font-size: 26px;
-  background: linear-gradient(135deg, #00f5ff, #854ce6, #ff006e);
+  font-size: 24px;
+  width: fit-content;
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => theme.accent_cyan},
+    ${({ theme }) => theme.primary},
+    ${({ theme }) => theme.accent_pink}
+  );
   background-size: 200% 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: ${shimmer} 4s ease infinite;
+  animation: ${shimmer} 5s ease infinite;
   font-family: "Space Grotesk", "Inter", sans-serif;
   letter-spacing: -0.3px;
   margin: 0;
 `;
 
 const Tagline = styled.p`
-  font-size: 14.5px;
+  font-size: 14px;
   color: ${({ theme }) => theme.text_secondary};
-  line-height: 1.7;
-  max-width: 280px;
+  line-height: 1.65;
+  max-width: 320px;
   margin: 0;
-
-  @media (max-width: 768px) {
-    max-width: 100%;
-  }
 `;
 
 const SocialRow = styled.div`
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 4px;
 
-  @media (max-width: 768px) {
+  @media (max-width: 640px) {
     justify-content: center;
   }
 `;
@@ -132,88 +129,139 @@ const SocialIcon = styled.a`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   color: ${({ theme }) => theme.text_secondary};
-  background: ${({ theme }) => theme.surface_subtle};
+  background: ${({ theme }) => theme.card};
   border: 1px solid ${({ theme }) => theme.border_subtle};
-  border-radius: 11px;
-  transition: all 0.22s ease;
-  font-size: 17px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
 
   &:hover {
-    color: ${({ hoverColor, theme }) =>
-      hoverColor === "#fff" && !theme.isDark
+    color: ${({ $hoverColor, theme }) =>
+      $hoverColor === "#fff" && !theme.isDark
         ? theme.text_primary
-        : hoverColor || theme.primary_text};
-    background: ${({ hoverColor }) =>
-      hoverColor ? `${hoverColor}18` : "rgba(133, 76, 230, 0.12)"};
-    border-color: ${({ hoverColor, theme }) =>
-      hoverColor === "#fff" && !theme.isDark
+        : $hoverColor || theme.primary_text};
+    border-color: ${({ $hoverColor, theme }) =>
+      $hoverColor === "#fff" && !theme.isDark
         ? theme.border_strong
-        : hoverColor || theme.primary_border};
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px
-      ${({ hoverColor }) =>
-        hoverColor ? `${hoverColor}25` : "rgba(133, 76, 230, 0.2)"};
+        : $hoverColor || theme.primary_border};
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px
+      ${({ $hoverColor, theme }) =>
+        $hoverColor === "#fff" && !theme.isDark
+          ? "rgba(15, 23, 42, 0.12)"
+          : $hoverColor
+            ? `${$hoverColor}28`
+            : "rgba(124, 58, 237, 0.2)"};
   }
 `;
 
-const NavCol = styled.div`
+const Col = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 
-  @media (max-width: 768px) {
+  @media (max-width: 640px) {
     align-items: center;
   }
 `;
 
-const NavColTitle = styled.div`
-  font-size: 11.5px;
+const ColTitle = styled.div`
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 2px;
   color: ${({ theme }) => theme.text_primary};
-  margin-bottom: 4px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
 
   &::before {
     content: "";
     width: 3px;
-    height: 14px;
+    height: 13px;
     border-radius: 2px;
-    background: linear-gradient(135deg, #00f5ff, #854ce6);
+    background: linear-gradient(
+      180deg,
+      ${({ theme }) => theme.accent_cyan},
+      ${({ theme }) => theme.primary}
+    );
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 640px) {
     &::before {
       display: none;
     }
   }
 `;
 
+const NavGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+
+  @media (max-width: 640px) {
+    justify-items: center;
+  }
+`;
+
 const NavLink = styled.a`
   color: ${({ theme }) => theme.text_secondary};
   text-decoration: none;
-  font-size: 14.5px;
+  font-size: 13.8px;
   font-weight: 500;
-  transition: all 0.2s ease;
-  display: flex;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  width: fit-content;
 
   &:hover {
     color: ${({ theme }) => theme.accent_cyan};
-    transform: translateX(4px);
+    transform: translateX(3px);
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 640px) {
     &:hover {
       transform: none;
     }
+  }
+`;
+
+const ContactList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+
+  @media (max-width: 640px) {
+    align-items: center;
+  }
+`;
+
+const CtaLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => (theme.isDark ? "#854ce6, #0891b2" : "#7c3aed, #0891b2")}
+  );
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.26);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.36);
+    filter: brightness(1.06);
   }
 `;
 
@@ -221,18 +269,18 @@ const BottomBar = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 0;
-  gap: 16px;
+  padding: 20px 0;
+  gap: 14px;
 
   @media (max-width: 640px) {
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
     text-align: center;
   }
 `;
 
 const Copyright = styled.p`
-  font-size: 13px;
+  font-size: 12.8px;
   color: ${({ theme }) => theme.text_subtle};
   margin: 0;
 
@@ -251,7 +299,7 @@ const BuiltWith = styled.div`
 
   span {
     color: ${({ theme }) => theme.accent_pink};
-    font-size: 14px;
+    font-size: 13px;
   }
 `;
 
@@ -262,6 +310,41 @@ const NAV_LINKS = [
   { label: "Projects", href: "#projects" },
   { label: "Education", href: "#education" },
   { label: "Certificates", href: "#certificates" },
+  { label: "GitHub", href: "#github" },
+  { label: "Contact", href: "#contact" },
+];
+
+const SOCIALS = [
+  {
+    label: "GitHub",
+    href: Bio.github,
+    hoverColor: "#fff",
+    icon: GitHubIcon,
+  },
+  {
+    label: "LinkedIn",
+    href: Bio.linkedin,
+    hoverColor: "#0a66c2",
+    icon: LinkedInIcon,
+  },
+  {
+    label: "Twitter",
+    href: Bio.twitter,
+    hoverColor: "#1da1f2",
+    icon: TwitterIcon,
+  },
+  {
+    label: "Instagram",
+    href: Bio.insta,
+    hoverColor: "#e1306c",
+    icon: InstagramIcon,
+  },
+  {
+    label: "Facebook",
+    href: Bio.facebook,
+    hoverColor: "#1877f2",
+    icon: FacebookIcon,
+  },
 ];
 
 function Footer() {
@@ -269,106 +352,72 @@ function Footer() {
     <FooterContainer>
       <FooterInner>
         <TopSection>
+          {/* Brand + Single Home for Social Icons */}
           <BrandCol>
-            <Logo>Sandip Kumar Sah</Logo>
+            <Logo>{Bio.name}</Logo>
             <Tagline>
-              Full Stack Developer & AI Enthusiast crafting elegant digital
-              experiences with clean code.
+              Full-Stack (MERN) Developer crafting clean, responsive web and
+              mobile applications.
             </Tagline>
             <SocialRow>
-              <SocialIcon
-                href={Bio.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                hoverColor="#fff"
-              >
-                <GitHubIcon style={{ fontSize: 18 }} />
-              </SocialIcon>
-              <SocialIcon
-                href={Bio.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                hoverColor="#0a66c2"
-              >
-                <LinkedInIcon style={{ fontSize: 18 }} />
-              </SocialIcon>
-              <SocialIcon
-                href={Bio.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Twitter"
-                hoverColor="#1da1f2"
-              >
-                <TwitterIcon style={{ fontSize: 18 }} />
-              </SocialIcon>
-              <SocialIcon
-                href={Bio.insta}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                hoverColor="#e1306c"
-              >
-                <InstagramIcon style={{ fontSize: 18 }} />
-              </SocialIcon>
-              <SocialIcon
-                href={Bio.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                hoverColor="#1877f2"
-              >
-                <FacebookIcon style={{ fontSize: 18 }} />
-              </SocialIcon>
+              {SOCIALS.map(({ label, href, hoverColor, icon: Icon }) => (
+                <SocialIcon
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  $hoverColor={hoverColor}
+                >
+                  <Icon style={{ fontSize: 18 }} />
+                </SocialIcon>
+              ))}
             </SocialRow>
           </BrandCol>
 
-          <NavCol>
-            <NavColTitle>Navigate</NavColTitle>
-            {NAV_LINKS.map(({ label, href }) => (
-              <NavLink key={href} href={href}>
-                {label}
-              </NavLink>
-            ))}
-          </NavCol>
+          {/* Compact 2-Column Section Navigation */}
+          <Col>
+            <ColTitle>Explore</ColTitle>
+            <NavGrid>
+              {NAV_LINKS.map(({ label, href }) => (
+                <NavLink key={href} href={href}>
+                  {label}
+                </NavLink>
+              ))}
+            </NavGrid>
+          </Col>
 
-          <NavCol>
-            <NavColTitle>Connect</NavColTitle>
-            <NavLink
-              href={Bio.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <GitHubIcon style={{ fontSize: 15 }} /> GitHub
-            </NavLink>
-            <NavLink
-              href={Bio.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <LinkedInIcon style={{ fontSize: 15 }} /> LinkedIn
-            </NavLink>
-            <NavLink
-              href={Bio.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <TwitterIcon style={{ fontSize: 15 }} /> Twitter
-            </NavLink>
-            <NavLink href={Bio.insta} target="_blank" rel="noopener noreferrer">
-              <InstagramIcon style={{ fontSize: 15 }} /> Instagram
-            </NavLink>
-            <NavLink href="#contact">
-              <EmailIcon style={{ fontSize: 15 }} /> Contact Me
-            </NavLink>
-          </NavCol>
+          {/* Direct Actions (No Duplicate Social Links) */}
+          <Col>
+            <ColTitle>Get in Touch</ColTitle>
+            <ContactList>
+              {Bio.email && (
+                <NavLink href={`mailto:${Bio.email}`}>
+                  <EmailOutlinedIcon style={{ fontSize: 16 }} />
+                  {Bio.email}
+                </NavLink>
+              )}
+              <NavLink
+                href={Bio.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <DescriptionOutlinedIcon style={{ fontSize: 16 }} />
+                View Resume
+              </NavLink>
+              <CtaLink href="#contact">
+                Let's Talk
+                <ArrowForwardRoundedIcon style={{ fontSize: 15 }} />
+              </CtaLink>
+            </ContactList>
+          </Col>
         </TopSection>
 
         <BottomBar>
           <Copyright>
-            © {new Date().getFullYear()} <span>Sandip Kumar Sah</span> · All
-            Rights Reserved
+            © {new Date().getFullYear()} <span>{Bio.name}</span> · All Rights
+            Reserved
           </Copyright>
           <BuiltWith>
             Built with <span>❤</span> using React
