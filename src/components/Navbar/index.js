@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { FaBars, FaTimes, FaGithub } from "react-icons/fa";
+import { FaBars, FaTimes, FaGithub, FaSun, FaMoon } from "react-icons/fa";
 import { Bio } from "../../data/constants";
 import {
   ButtonContainer,
   GitHubButton,
+  MobileActions,
   MobileIcon,
   MobileLink,
   MobileMenu,
@@ -14,6 +15,7 @@ import {
   NavLogo,
   NavbarContainer,
   Span,
+  ThemeToggleButton,
 } from "./NavbarStyledComponent";
 
 const NAV_LINKS = [
@@ -25,7 +27,7 @@ const NAV_LINKS = [
   { label: "Certificates", href: "#certificates" },
 ];
 
-const Navbar = () => {
+const Navbar = ({ darkMode, onToggleTheme }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
 
@@ -60,13 +62,25 @@ const Navbar = () => {
       <NavbarContainer>
         {/* Logo */}
         <NavLogo to="/">
-          <Span>👨‍💻 Portfolio</Span>
+          <Span>👨‍💻 Sandip</Span>
         </NavLogo>
 
-        {/* Mobile Hamburger */}
-        <MobileIcon onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <FaTimes /> : <FaBars />}
-        </MobileIcon>
+        {/* Mobile Actions (Theme Toggle + Hamburger) */}
+        <MobileActions>
+          <ThemeToggleButton
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={
+              darkMode ? "Switch to day mode" : "Switch to night mode"
+            }
+            title={darkMode ? "Switch to Day Mode" : "Switch to Night Mode"}
+          >
+            {darkMode ? <FaSun /> : <FaMoon />}
+          </ThemeToggleButton>
+          <MobileIcon onClick={() => setIsOpen(!isOpen)}>
+            {isOpen ? <FaTimes /> : <FaBars />}
+          </MobileIcon>
+        </MobileActions>
 
         {/* Desktop Nav Links */}
         <NavItems>
@@ -83,8 +97,18 @@ const Navbar = () => {
           ))}
         </NavItems>
 
-        {/* GitHub Button (Desktop) */}
+        {/* Theme Toggle + GitHub Button (Desktop) */}
         <ButtonContainer>
+          <ThemeToggleButton
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={
+              darkMode ? "Switch to day mode" : "Switch to night mode"
+            }
+            title={darkMode ? "Switch to Day Mode" : "Switch to Night Mode"}
+          >
+            {darkMode ? <FaSun /> : <FaMoon />}
+          </ThemeToggleButton>
           <GitHubButton
             href={Bio.github}
             target="_blank"
@@ -95,7 +119,7 @@ const Navbar = () => {
           </GitHubButton>
         </ButtonContainer>
         {/* Mobile Menu */}
-        <MobileMenu isOpen={isOpen}>
+        <MobileMenu $isOpen={isOpen}>
           <MobileNavLogo to="/" onClick={() => setIsOpen(false)}>
             <Span>👨‍💻 Portfolio</Span>
           </MobileNavLogo>

@@ -3,17 +3,18 @@ import styled from 'styled-components';
 const Card = styled.div`
   width: 600px;
   border-radius: 18px;
-  background: rgba(17, 17, 32, 0.85);
+  background: ${({ theme }) => theme.card_alpha};
   padding: 22px 26px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  border: 1px solid rgba(0, 245, 255, 0.12);
+  border: 1px solid ${({ theme }) => theme.accent_cyan_border};
+  box-shadow: ${({ theme }) => (theme.isDark ? 'none' : theme.shadow_card)};
   transition: all 0.25s ease;
 
   &:hover {
-    border-color: rgba(0, 245, 255, 0.3);
-    box-shadow: 0 8px 32px rgba(0, 245, 255, 0.08);
+    border-color: ${({ theme }) => theme.accent_cyan};
+    box-shadow: 0 8px 32px ${({ theme }) => theme.accent_cyan_soft};
     transform: translateY(-4px);
   }
 
@@ -36,8 +37,8 @@ const Image = styled.img`
   width: 54px;
   border-radius: 12px;
   object-fit: contain;
-  border: 1.5px solid rgba(0, 245, 255, 0.2);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid ${({ theme }) => theme.accent_cyan_border};
+  background: ${({ theme }) => theme.surface_subtle};
   padding: 5px;
   flex-shrink: 0;
 
@@ -78,9 +79,9 @@ const Degree = styled.div`
 const DateBadge = styled.div`
   font-size: 12px;
   font-weight: 600;
-  color: #00f5ff;
-  background: rgba(0, 245, 255, 0.08);
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  color: ${({ theme }) => theme.accent_cyan};
+  background: ${({ theme }) => theme.accent_cyan_soft};
+  border: 1px solid ${({ theme }) => theme.accent_cyan_border};
   padding: 3px 10px;
   border-radius: 7px;
   width: fit-content;
@@ -96,8 +97,8 @@ const Grade = styled.div`
   font-size: 14px;
   font-weight: 600;
   color: ${({ theme }) => theme.text_primary};
-  background: rgba(133, 76, 230, 0.08);
-  border: 1px solid rgba(133, 76, 230, 0.2);
+  background: ${({ theme }) => theme.primary_soft};
+  border: 1px solid ${({ theme }) => theme.primary_border};
   padding: 8px 14px;
   border-radius: 10px;
   display: flex;
@@ -110,7 +111,7 @@ const Grade = styled.div`
   }
 
   b {
-    color: #c084fc;
+    color: ${({ theme }) => theme.primary_text};
     font-weight: 700;
   }
 

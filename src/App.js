@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import { BrowserRouter as Router } from "react-router-dom";
-import styled, { ThemeProvider, keyframes } from "styled-components";
+import styled, {
+  ThemeProvider,
+  createGlobalStyle,
+  keyframes,
+} from "styled-components";
 import "./App.css";
 import Certificates from "./components/Certificates";
 import Contact from "./components/Contact";
@@ -14,23 +18,42 @@ import Skills from "./components/Skills";
 import { darkTheme, lightTheme } from "./utils/Themes.js";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 
+const GlobalStyle = createGlobalStyle`
+  body {
+    background-color: ${({ theme }) => theme.bg};
+    color: ${({ theme }) => theme.text_primary};
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: ${({ theme }) => theme.bgDeep};
+  }
+
+  ::selection {
+    background: ${({ theme }) =>
+      theme.isDark ? "rgba(133, 76, 230, 0.3)" : "rgba(124, 58, 237, 0.2)"};
+    color: ${({ theme }) => (theme.isDark ? "#fff" : "#0f172a")};
+  }
+`;
+
 const Body = styled.div`
-  background-color: #0a0a14;
+  background-color: ${({ theme }) => theme.bg};
   width: 100%;
   overflow-x: hidden;
+  transition: background-color 0.3s ease;
 `;
 
 const Wrapper = styled.div`
   background:
     linear-gradient(
       38.73deg,
-      rgba(133, 76, 230, 0.1) 0%,
-      rgba(133, 76, 230, 0) 50%
+      ${({ theme }) => theme.wrapper_glow_1} 0%,
+      transparent 50%
     ),
     linear-gradient(
       141.27deg,
-      rgba(0, 245, 255, 0) 50%,
-      rgba(0, 245, 255, 0.07) 100%
+      transparent 50%,
+      ${({ theme }) => theme.wrapper_glow_2} 100%
     );
   width: 100%;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 98%, 0 100%);
@@ -79,8 +102,21 @@ const BackToTop = styled.button`
 `;
 
 function App() {
-  const [darkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem("portfolio-theme");
+      return saved ? saved === "dark" : true;
+    } catch {
+      return true;
+    }
+  });
   const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("portfolio-theme", darkMode ? "dark" : "light");
+    } catch {}
+  }, [darkMode]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -90,14 +126,17 @@ function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const toggleTheme = () => setDarkMode((prev) => !prev);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
+      <GlobalStyle />
       <Router>
-        <Navbar />
+        <Navbar darkMode={darkMode} onToggleTheme={toggleTheme} />
         <Body>
           <HeroSection />
           <Wrapper>

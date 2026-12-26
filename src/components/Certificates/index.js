@@ -36,9 +36,9 @@ const SectionLabel = styled.div`
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.08);
-  border: 1px solid rgba(251, 191, 36, 0.22);
+  color: ${({ theme }) => theme.accent_amber};
+  background: ${({ theme }) => theme.accent_amber_soft};
+  border: 1px solid ${({ theme }) => theme.accent_amber_border};
   padding: 6px 18px;
   border-radius: 100px;
 `;
@@ -53,7 +53,10 @@ const Title = styled.h2`
   margin: 0;
 
   span {
-    background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+    background: linear-gradient(
+      135deg,
+      ${({ theme }) => (theme.isDark ? "#fbbf24 0%, #f97316 100%" : "#d97706 0%, #ea580c 100%")}
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -85,15 +88,16 @@ const CertificatesContainer = styled.div`
 const Certificate = styled.div`
   width: 100%;
   max-width: 480px;
-  background: rgba(17, 17, 32, 0.8);
+  background: ${({ theme }) => theme.card_alpha};
   border-radius: 20px;
   padding: 28px 32px;
-  border: 1px solid rgba(251, 191, 36, 0.12);
+  border: 1px solid ${({ theme }) => theme.accent_amber_border};
+  box-shadow: ${({ theme }) => (theme.isDark ? "none" : theme.shadow_card)};
   transition: all 0.25s ease;
 
   &:hover {
-    border-color: rgba(251, 191, 36, 0.35);
-    box-shadow: 0 8px 40px rgba(251, 191, 36, 0.08);
+    border-color: ${({ theme }) => theme.accent_amber};
+    box-shadow: 0 8px 40px ${({ theme }) => theme.accent_amber_soft};
     transform: translateY(-4px);
   }
 
@@ -137,8 +141,8 @@ const CertificateItem = styled.a`
   font-size: 14px;
   font-weight: 500;
   color: ${({ theme }) => theme.text_secondary};
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: ${({ theme }) => theme.surface_subtle};
+  border: 1px solid ${({ theme }) => theme.border_subtle};
   border-radius: 12px;
   padding: 11px 16px;
   display: flex;
@@ -148,8 +152,8 @@ const CertificateItem = styled.a`
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(251, 191, 36, 0.07);
-    border-color: rgba(251, 191, 36, 0.3);
+    background: ${({ theme }) => theme.accent_amber_soft};
+    border-color: ${({ theme }) => theme.accent_amber_border};
     color: ${({ theme }) => theme.text_primary};
     transform: translateX(4px);
   }
@@ -172,9 +176,9 @@ const CertBadge = styled.span`
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.1);
-  border: 1px solid rgba(251, 191, 36, 0.25);
+  color: ${({ theme }) => theme.accent_amber};
+  background: ${({ theme }) => theme.accent_amber_soft};
+  border: 1px solid ${({ theme }) => theme.accent_amber_border};
   border-radius: 6px;
   padding: 2px 8px;
 `;

@@ -1,32 +1,31 @@
 import styled from 'styled-components';
 import { FaExternalLinkAlt, FaBookOpen } from 'react-icons/fa';
 
-/* ── Category colors ── */
-const CATEGORY_COLORS = {
-  'web app': { color: '#00f5ff', bg: 'rgba(0, 245, 255, 0.10)', border: 'rgba(0, 245, 255, 0.25)' },
-  'Machine Learning': { color: '#c084fc', bg: 'rgba(133, 76, 230, 0.10)', border: 'rgba(133, 76, 230, 0.25)' },
-  'mobile app': { color: '#34d399', bg: 'rgba(52, 211, 153, 0.10)', border: 'rgba(52, 211, 153, 0.25)' },
-  'AI Game': { color: '#fbbf24', bg: 'rgba(251, 191, 36, 0.10)', border: 'rgba(251, 191, 36, 0.25)' },
+/* ── Category colors from theme ── */
+const getColor = (cat, theme) => {
+  if (cat === 'Machine Learning') return theme.cat_ml;
+  if (cat === 'mobile app') return theme.cat_mobile;
+  if (cat === 'AI Game') return theme.cat_game;
+  return theme.cat_web;
 };
-const getColor = (cat) => CATEGORY_COLORS[cat] || CATEGORY_COLORS['web app'];
 
 /* ── Card ── */
 const Card = styled.div`
   width: 320px;
-  background: rgba(17, 17, 32, 0.85);
+  background: ${({ theme }) => theme.card_alpha};
   border-radius: 16px;
-  border: 1px solid rgba(133, 76, 230, 0.15);
+  border: 1px solid ${({ theme }) => theme.primary_border};
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease, background 0.3s ease;
+  box-shadow: ${({ theme }) => theme.shadow_card};
   position: relative;
 
   &:hover {
     transform: translateY(-7px);
-    box-shadow: 0 16px 40px rgba(133, 76, 230, 0.2), 0 4px 12px rgba(0, 0, 0, 0.4);
-    border-color: rgba(133, 76, 230, 0.45);
+    box-shadow: 0 16px 40px rgba(133, 76, 230, 0.18), 0 4px 12px rgba(0, 0, 0, 0.12);
+    border-color: ${({ theme }) => theme.primary_hover_border};
   }
 
   @media (max-width: 768px) {
@@ -43,7 +42,8 @@ const ImageWrapper = styled.div`
   width: 100%;
   height: 190px;
   overflow: hidden;
-  background: #0d0d1c;
+  background: ${({ theme }) => theme.image_bg};
+  transition: background 0.3s ease;
 `;
 
 const Image = styled.img`
@@ -53,8 +53,8 @@ const Image = styled.img`
   object-position: center;
   padding: ${({ isLogo }) => isLogo ? '2px' : '0'};
   display: block;
-  background: #0d0d1c;
-  transition: transform 0.42s ease;
+  background: ${({ theme }) => theme.image_bg};
+  transition: transform 0.42s ease, background 0.3s ease;
 
   ${Card}:hover & {
     transform: scale(1.06);
@@ -66,7 +66,7 @@ const ImageBottomGradient = styled.div`
   position: absolute;
   bottom: 0; left: 0; right: 0;
   height: 50px;
-  background: linear-gradient(to top, rgba(17, 17, 32, 0.95), transparent);
+  background: linear-gradient(to top, ${({ theme }) => theme.image_fade}, transparent);
   pointer-events: none;
 `;
 
@@ -91,18 +91,18 @@ const StatusBadge = styled.div`
   font-size: 11px;
   font-weight: 700;
   backdrop-filter: blur(10px);
-  background: rgba(10, 10, 20, 0.85);
-  border: 1px solid rgba(52, 211, 153, 0.5);
-  color: #34d399;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  background: ${({ theme }) => theme.badge_bg};
+  border: 1px solid ${({ theme }) => theme.accent_emerald_border};
+  color: ${({ theme }) => (theme.isDark ? '#34d399' : '#047857')};
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 
   &::before {
     content: "";
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #34d399;
-    box-shadow: 0 0 6px #34d399;
+    background: ${({ theme }) => (theme.isDark ? '#34d399' : '#10b981')};
+    box-shadow: 0 0 6px ${({ theme }) => (theme.isDark ? '#34d399' : '#10b981')};
   }
 `;
 
@@ -114,10 +114,10 @@ const CategoryBadge = styled.div`
   backdrop-filter: blur(10px);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: ${({ cat }) => getColor(cat).color};
-  background: rgba(10, 10, 20, 0.85);
-  border: 1px solid ${({ cat }) => getColor(cat).border};
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  color: ${({ cat, theme }) => getColor(cat, theme).color};
+  background: ${({ theme }) => theme.badge_bg};
+  border: 1px solid ${({ cat, theme }) => getColor(cat, theme).border};
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 `;
 
 /* ── Body ── */
@@ -141,9 +141,9 @@ const Tag = styled.span`
   padding: 2px 8px;
   border-radius: 5px;
   letter-spacing: 0.2px;
-  color: ${({ cat }) => getColor(cat).color};
-  background: ${({ cat }) => getColor(cat).bg};
-  border: 1px solid ${({ cat }) => getColor(cat).border};
+  color: ${({ cat, theme }) => getColor(cat, theme).color};
+  background: ${({ cat, theme }) => getColor(cat, theme).bg};
+  border: 1px solid ${({ cat, theme }) => getColor(cat, theme).border};
 `;
 
 const Title = styled.div`
@@ -185,7 +185,7 @@ const Footer = styled.div`
   gap: 8px;
   margin-top: 4px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid ${({ theme }) => theme.divider};
 `;
 
 const FooterBtn = styled.a`
@@ -201,23 +201,23 @@ const FooterBtn = styled.a`
   text-decoration: none;
   transition: all 0.2s ease;
 
-  ${({ variant }) => variant === 'live' ? `
-    background: linear-gradient(135deg, #854ce6, #00f5ff);
+  ${({ variant, theme }) => variant === 'live' ? `
+    background: linear-gradient(135deg, ${theme.isDark ? '#854ce6, #00f5ff' : '#7c3aed, #0891b2'});
     color: #fff;
     border: none;
     &:hover {
-      filter: brightness(1.12);
+      filter: brightness(1.1);
       transform: translateY(-1px);
       box-shadow: 0 4px 14px rgba(133, 76, 230, 0.35);
     }
   ` : `
-    background: rgba(255, 255, 255, 0.05);
-    color: #a0a0c0;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: ${theme.about_btn_bg};
+    color: ${theme.about_btn_color};
+    border: 1px solid ${theme.about_btn_border};
     &:hover {
-      background: rgba(133, 76, 230, 0.1);
-      border-color: rgba(133, 76, 230, 0.3);
-      color: #c084fc;
+      background: ${theme.primary_soft};
+      border-color: ${theme.primary_border};
+      color: ${theme.primary_text};
     }
   `}
 `;

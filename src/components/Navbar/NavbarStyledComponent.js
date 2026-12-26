@@ -13,7 +13,7 @@ const slideDown = keyframes`
 `;
 
 export const Nav = styled.div`
-  background: rgba(10, 10, 20, 0.82);
+  background: ${({ theme }) => theme.nav_bg};
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   height: 72px;
@@ -24,11 +24,9 @@ export const Nav = styled.div`
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid rgba(133, 76, 230, 0.18);
-  box-shadow:
-    0 4px 30px rgba(0, 0, 0, 0.4),
-    0 1px 0 rgba(133, 76, 230, 0.1);
-  transition: background 0.3s ease;
+  border-bottom: 1px solid ${({ theme }) => theme.primary_border};
+  box-shadow: ${({ theme }) => theme.shadow_nav};
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   animation: ${slideDown} 0.5s ease-out;
 
   @media (max-width: 960px) {
@@ -120,8 +118,8 @@ export const NavLink = styled.a`
   }
 
   &:hover {
-    color: #00f5ff;
-    background: rgba(0, 245, 255, 0.06);
+    color: ${({ theme }) => theme.accent_cyan};
+    background: ${({ theme }) => theme.accent_cyan_soft};
   }
 
   &:hover::after {
@@ -129,8 +127,8 @@ export const NavLink = styled.a`
   }
 
   &.active {
-    color: #00f5ff;
-    background: rgba(0, 245, 255, 0.08);
+    color: ${({ theme }) => theme.accent_cyan};
+    background: ${({ theme }) => theme.accent_cyan_soft};
 
     &::after {
       width: 60%;
@@ -143,8 +141,8 @@ export const GitHubButton = styled.a`
   align-items: center;
   gap: 8px;
   padding: 9px 18px;
-  border: 1.5px solid rgba(133, 76, 230, 0.6);
-  background: rgba(133, 76, 230, 0.08);
+  border: 1.5px solid ${({ theme }) => theme.primary_hover_border};
+  background: ${({ theme }) => theme.primary_soft};
   border-radius: 10px;
   color: ${({ theme }) => theme.text_primary};
   font-weight: 600;
@@ -155,11 +153,11 @@ export const GitHubButton = styled.a`
   flex-shrink: 0;
 
   &:hover {
-    background: rgba(133, 76, 230, 0.2);
-    border-color: #854ce6;
-    color: #fff;
+    background: ${({ theme }) => theme.primary_hover_bg};
+    border-color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => (theme.isDark ? "#fff" : theme.primary_text)};
     transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(133, 76, 230, 0.3);
+    box-shadow: 0 4px 20px rgba(133, 76, 230, 0.25);
   }
 
   @media screen and (max-width: 768px) {
@@ -168,14 +166,62 @@ export const GitHubButton = styled.a`
   }
 `;
 
+export const ThemeToggleButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  border: 1.5px solid ${({ theme }) => theme.border_subtle};
+  background: ${({ theme }) => theme.surface_subtle};
+  color: ${({ theme }) => (theme.isDark ? "#fbbf24" : "#6d28d9")};
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: ${({ theme }) =>
+      theme.isDark ? "rgba(251, 191, 36, 0.14)" : "rgba(124, 58, 237, 0.12)"};
+    border-color: ${({ theme }) =>
+      theme.isDark ? "rgba(251, 191, 36, 0.45)" : "rgba(124, 58, 237, 0.4)"};
+    transform: translateY(-1px) rotate(12deg);
+    box-shadow: 0 4px 16px
+      ${({ theme }) =>
+        theme.isDark ? "rgba(251, 191, 36, 0.18)" : "rgba(124, 58, 237, 0.18)"};
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  @media screen and (max-width: 768px) {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+`;
+
 export const ButtonContainer = styled.div`
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  min-width: 160px;
+  gap: 10px;
+  min-width: 170px;
 
   @media screen and (max-width: 768px) {
     display: none;
+  }
+`;
+
+export const MobileActions = styled.div`
+  display: none;
+  align-items: center;
+  gap: 8px;
+
+  @media screen and (max-width: 768px) {
+    display: flex;
   }
 `;
 
@@ -211,18 +257,22 @@ export const MobileMenu = styled.div`
   right: 0;
   width: 100%;
   padding: 16px 0 24px 0;
-  background: rgba(10, 10, 20, 0.97);
+  background: ${({ theme }) => theme.mobile_menu_bg};
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid rgba(133, 76, 230, 0.2);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid ${({ theme }) => theme.primary_border};
+  box-shadow: 0 20px 40px
+    ${({ theme }) =>
+      theme.isDark ? "rgba(0, 0, 0, 0.5)" : "rgba(15, 23, 42, 0.12)"};
   z-index: 99;
-  transform: ${({ isOpen }) =>
-    isOpen ? "translateY(0)" : "translateY(-110%)"};
-  opacity: ${({ isOpen }) => (isOpen ? "1" : "0")};
+  transform: ${({ $isOpen }) =>
+    $isOpen ? "translateY(0)" : "translateY(-110%)"};
+  opacity: ${({ $isOpen }) => ($isOpen ? "1" : "0")};
+  pointer-events: ${({ $isOpen }) => ($isOpen ? "auto" : "none")};
   transition:
     transform 0.3s ease,
-    opacity 0.3s ease;
+    opacity 0.3s ease,
+    background 0.3s ease;
 `;
 
 export const MobileLink = styled.a`
@@ -234,16 +284,16 @@ export const MobileLink = styled.a`
   transition: all 0.2s ease;
   text-decoration: none;
   padding: 14px 32px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid ${({ theme }) => theme.divider};
 
   &:hover {
-    color: #00f5ff;
-    background: rgba(0, 245, 255, 0.05);
+    color: ${({ theme }) => theme.accent_cyan};
+    background: ${({ theme }) => theme.accent_cyan_soft};
     padding-left: 40px;
   }
 
   &.active {
-    color: #00f5ff;
+    color: ${({ theme }) => theme.accent_cyan};
   }
 `;
 
@@ -252,7 +302,7 @@ export const MobileNavLogo = styled(LinkR)`
   align-items: center;
   text-decoration: none;
   padding: 8px 32px 16px 32px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid ${({ theme }) => theme.divider};
   width: 100%;
 `;
 

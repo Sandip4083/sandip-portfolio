@@ -4,7 +4,7 @@ import { projects } from "../../data/constants";
 import ProjectCard from "../Cards/ProjectCards";
 
 const Container = styled.div`
-  background: #0a0a14;
+  background: ${({ theme }) => theme.bg};
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -12,6 +12,7 @@ const Container = styled.div`
   z-index: 1;
   padding: 80px 24px 100px;
   overflow: hidden;
+  transition: background-color 0.3s ease;
 
   &::before {
     content: "";
@@ -49,9 +50,9 @@ const SectionLabel = styled.div`
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #a78bfa;
-  background: rgba(133, 76, 230, 0.09);
-  border: 1px solid rgba(133, 76, 230, 0.25);
+  color: ${({ theme }) => theme.accent_purple};
+  background: ${({ theme }) => theme.primary_soft};
+  border: 1px solid ${({ theme }) => theme.primary_border};
   padding: 5px 18px;
   border-radius: 100px;
 `;
@@ -67,7 +68,11 @@ const Title = styled.h2`
   line-height: 1.15;
 
   span {
-    background: linear-gradient(135deg, #a78bfa 0%, #ff006e 100%);
+    background: linear-gradient(
+      135deg,
+      ${({ theme }) => theme.accent_purple} 0%,
+      ${({ theme }) => theme.accent_pink} 100%
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -93,8 +98,8 @@ const FilterBar = styled.div`
   margin-top: 24px;
   flex-wrap: wrap;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: ${({ theme }) => theme.surface_subtle};
+  border: 1px solid ${({ theme }) => theme.border_subtle};
   border-radius: 14px;
   padding: 5px;
 `;
@@ -107,7 +112,7 @@ const FilterBtn = styled.button`
   padding: 8px 18px;
   border-radius: 10px;
   cursor: pointer;
-  color: ${({ active }) => (active ? "#fff" : "rgba(255,255,255,0.45)")};
+  color: ${({ active, theme }) => (active ? "#fff" : theme.text_secondary)};
   font-weight: ${({ active }) => (active ? "700" : "500")};
   font-size: 13.5px;
   transition: all 0.2s ease;
@@ -116,11 +121,11 @@ const FilterBtn = styled.button`
     active ? "0 4px 14px rgba(133, 76, 230, 0.35)" : "none"};
 
   &:hover {
-    color: ${({ active }) => (active ? "#fff" : "rgba(255,255,255,0.75)")};
-    background: ${({ active }) =>
+    color: ${({ active, theme }) => (active ? "#fff" : theme.text_primary)};
+    background: ${({ active, theme }) =>
       active
         ? "linear-gradient(135deg, #854ce6, #c026d3)"
-        : "rgba(133, 76, 230, 0.1)"};
+        : theme.primary_soft};
   }
 
   @media (max-width: 640px) {
@@ -159,18 +164,18 @@ const CTABtn = styled.a`
   gap: 8px;
   padding: 12px 28px;
   border-radius: 12px;
-  background: rgba(133, 76, 230, 0.1);
-  border: 1.5px solid rgba(133, 76, 230, 0.35);
-  color: #a78bfa;
+  background: ${({ theme }) => theme.primary_soft};
+  border: 1.5px solid ${({ theme }) => theme.primary_border};
+  color: ${({ theme }) => theme.primary_text};
   font-size: 14.5px;
   font-weight: 700;
   text-decoration: none;
   transition: all 0.22s ease;
 
   &:hover {
-    background: rgba(133, 76, 230, 0.2);
-    border-color: rgba(133, 76, 230, 0.6);
-    color: #fff;
+    background: ${({ theme }) => theme.primary_hover_bg};
+    border-color: ${({ theme }) => theme.primary_hover_border};
+    color: ${({ theme }) => (theme.isDark ? "#fff" : theme.primary_text)};
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(133, 76, 230, 0.25);
   }

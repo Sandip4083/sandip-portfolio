@@ -7,20 +7,21 @@ const LiveLink = styled.a`
     gap: 6px;
     font-size: 13px;
     font-weight: 600;
-    color: #00f5ff;
+    color: ${({ theme }) => theme.accent_cyan};
     text-decoration: none;
     margin-top: 10px;
     width: fit-content;
     padding: 6px 14px;
     border-radius: 8px;
-    background: rgba(0, 245, 255, 0.08);
-    border: 1px solid rgba(0, 245, 255, 0.22);
+    background: ${({ theme }) => theme.accent_cyan_soft};
+    border: 1px solid ${({ theme }) => theme.accent_cyan_border};
     transition: all 0.25s ease;
 
     &:hover {
-        background: rgba(0, 245, 255, 0.15);
-        border-color: rgba(0, 245, 255, 0.4);
-        box-shadow: 0 0 12px rgba(0, 245, 255, 0.15);
+        background: ${({ theme }) =>
+          theme.isDark ? "rgba(0, 245, 255, 0.15)" : "rgba(8, 145, 178, 0.16)"};
+        border-color: ${({ theme }) => theme.accent_cyan};
+        box-shadow: 0 0 12px ${({ theme }) => theme.accent_cyan_soft};
         transform: translateY(-1px);
     }
 `
@@ -41,7 +42,7 @@ const Description = styled.div`
     width: 100%;
     font-size: 15px;
     font-weight: 400;
-    color: ${({ theme }) => theme.text_primary + 99};
+    color: ${({ theme }) => theme.text_secondary};
     margin-bottom: 10px;
     @media only screen and (max-width: 768px){
         font-size: 12px;
@@ -72,15 +73,20 @@ const Card = styled.div`
     transition: all 0.3s ease-in-out;
 
     /* Neon Border */
-    border: 2px solid ${({ theme }) => theme.primary};
-    box-shadow: 0 0 12px ${({ theme }) => theme.primary}55,
-                0 0 24px ${({ theme }) => theme.primary}33;
+    border: 2px solid ${({ theme }) =>
+      theme.isDark ? theme.primary : theme.primary_border};
+    box-shadow: ${({ theme }) =>
+      theme.isDark
+        ? `0 0 12px ${theme.primary}55, 0 0 24px ${theme.primary}33`
+        : theme.shadow_card};
 
     &:hover {
         transform: translateY(-8px);
-        box-shadow: 0 0 18px ${({ theme }) => theme.primary},
-                    0 0 36px ${({ theme }) => theme.primary}aa;
-        filter: brightness(1.05);
+        box-shadow: ${({ theme }) =>
+          theme.isDark
+            ? `0 0 18px ${theme.primary}, 0 0 36px ${theme.primary}aa`
+            : `0 12px 32px rgba(124, 58, 237, 0.18)`};
+        border-color: ${({ theme }) => theme.primary};
     }
 
     @media only screen and (max-width: 768px){
@@ -108,7 +114,7 @@ const Top = styled.div`
 
 const Image = styled.img`
     height: 50px;
-    background-color: #000;
+    background-color: ${({ theme }) => theme.image_bg};
     border-radius: 10px;
     margin-top: 4px;
     @media only screen and (max-width: 768px){
@@ -126,7 +132,7 @@ const Body = styled.div`
 const Role = styled.div`
     font-size: 18px;
     font-weight: 600;
-    color: ${({ theme }) => theme.text_primary + 99};
+    color: ${({ theme }) => theme.text_primary};
     @media only screen and (max-width: 768px){
         font-size: 14px;
     }
@@ -135,7 +141,7 @@ const Role = styled.div`
 const Company = styled.div`
     font-size: 14px;
     font-weight: 500;
-    color: ${({ theme }) => theme.text_secondary + 99};
+    color: ${({ theme }) => theme.text_secondary};
     @media only screen and (max-width: 768px){
         font-size: 12px;
     }
@@ -144,7 +150,7 @@ const Company = styled.div`
 const Date = styled.div`
     font-size: 12px;
     font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 80};
+    color: ${({ theme }) => theme.text_muted};
     @media only screen and (max-width: 768px){
         font-size: 10px;
     }
@@ -167,7 +173,7 @@ const ItemWrapper = styled.div`
 const Skill = styled.div`
     font-size: 15px;
     font-weight: 400;
-    color: ${({ theme }) => theme.text_primary + 99};
+    color: ${({ theme }) => theme.text_primary};
     @media only screen and (max-width: 768px){
         font-size: 12px;
     }

@@ -27,16 +27,17 @@ export const HeroContainer = styled.div`
   background:
     radial-gradient(
       ellipse 80% 60% at 50% -10%,
-      rgba(133, 76, 230, 0.12) 0%,
+      ${({ theme }) => theme.hero_glow_1} 0%,
       transparent 70%
     ),
     radial-gradient(
       ellipse 60% 40% at 100% 60%,
-      rgba(0, 245, 255, 0.07) 0%,
+      ${({ theme }) => theme.hero_glow_2} 0%,
       transparent 60%
     ),
-    #0a0a14;
+    ${({ theme }) => theme.bg};
   overflow: hidden;
+  transition: background-color 0.3s ease;
 
   /* decorative elements */
   &::before {
@@ -49,14 +50,15 @@ export const HeroContainer = styled.div`
     background:
       radial-gradient(
         circle at 20% 30%,
-        rgba(133, 76, 230, 0.06) 0%,
+        ${({ theme }) => theme.hero_glow_1} 0%,
         transparent 50%
       ),
       radial-gradient(
         circle at 80% 80%,
-        rgba(0, 245, 255, 0.04) 0%,
+        ${({ theme }) => theme.hero_glow_2} 0%,
         transparent 50%
       );
+    opacity: 0.55;
     pointer-events: none;
   }
 
@@ -140,15 +142,16 @@ export const ImgWrapper = styled.div`
     filter: blur(1px);
   }
 
-  /* Dark gap ring between gradient and image */
+  /* Dark/Light gap ring between gradient and image */
   &::after {
     content: "";
     position: absolute;
     inset: -4px;
     border-radius: 50%;
-    background: #0a0a14;
+    background: ${({ theme }) => theme.bg};
     z-index: 1;
     box-shadow: inset 0 0 20px rgba(133, 76, 230, 0.15);
+    transition: background 0.3s ease;
   }
 
   &:hover {
@@ -167,7 +170,7 @@ export const ImgInner = styled.div`
   width: calc(100% - 12px);
   height: calc(100% - 12px);
   border-radius: 50%;
-  background: #0a0a14;
+  background: ${({ theme }) => theme.bg};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -175,6 +178,7 @@ export const ImgInner = styled.div`
   box-shadow:
     0 0 30px rgba(133, 76, 230, 0.15),
     0 0 60px rgba(0, 245, 255, 0.05);
+  transition: background 0.3s ease;
 `;
 
 export const Img = styled.img`
@@ -202,13 +206,13 @@ export const GreetingTag = styled.div`
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(133, 76, 230, 0.1);
-  border: 1.5px solid rgba(133, 76, 230, 0.4);
+  background: ${({ theme }) => theme.primary_soft};
+  border: 1.5px solid ${({ theme }) => theme.primary_border};
   border-radius: 100px;
   padding: 7px 18px;
   font-size: 14px;
   font-weight: 600;
-  color: #c084fc;
+  color: ${({ theme }) => theme.primary_text};
   width: fit-content;
   animation: ${fadeUp} 0.5s ease-out both;
   letter-spacing: 0.3px;
@@ -236,7 +240,12 @@ export const Title = styled.h1`
 `;
 
 export const NameHighlight = styled.span`
-  background: linear-gradient(135deg, #00f5ff 0%, #854ce6 50%, #ff006e 100%);
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => theme.accent_cyan} 0%,
+    ${({ theme }) => theme.primary} 50%,
+    ${({ theme }) => theme.accent_pink} 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -262,7 +271,13 @@ export const TextLoop = styled.div`
 `;
 
 export const Span = styled.span`
-  background: linear-gradient(135deg, #00f5ff, #854ce6, #ff006e, #00f5ff);
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => theme.accent_cyan},
+    ${({ theme }) => theme.primary},
+    ${({ theme }) => theme.accent_pink},
+    ${({ theme }) => theme.accent_cyan}
+  );
   background-size: 300% 300%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -290,11 +305,12 @@ export const StatsRow = styled.div`
   gap: 0;
   margin: 4px 0 8px;
   animation: ${fadeUp} 0.5s ease-out 0.4s both;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: ${({ theme }) => (theme.isDark ? "rgba(255, 255, 255, 0.03)" : theme.card)};
+  border: 1px solid ${({ theme }) => theme.border_subtle};
   border-radius: 16px;
   width: fit-content;
   overflow: hidden;
+  box-shadow: ${({ theme }) => (theme.isDark ? "none" : theme.shadow_card)};
 
   @media (max-width: 960px) {
     align-self: center;
@@ -316,13 +332,17 @@ export const StatItem = styled.div`
     top: 20%;
     height: 60%;
     width: 1px;
-    background: rgba(255, 255, 255, 0.08);
+    background: ${({ theme }) => theme.border_subtle};
   }
 
   .number {
     font-size: 26px;
     font-weight: 800;
-    background: linear-gradient(135deg, #00f5ff, #854ce6);
+    background: linear-gradient(
+      135deg,
+      ${({ theme }) => theme.accent_cyan},
+      ${({ theme }) => theme.primary}
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -369,18 +389,21 @@ export const ResumeButton = styled.a`
   gap: 9px;
   text-decoration: none;
   padding: 13px 28px;
-  color: #0a0a14;
-  background: linear-gradient(135deg, #00f5ff, #854ce6);
+  color: ${({ theme }) => theme.button_text};
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => (theme.isDark ? "#00f5ff, #854ce6" : "#0891b2, #7c3aed")}
+  );
   border-radius: 12px;
   font-size: 15px;
   font-weight: 700;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 20px rgba(133, 76, 230, 0.35);
+  box-shadow: 0 4px 20px rgba(133, 76, 230, 0.32);
   letter-spacing: 0.2px;
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(133, 76, 230, 0.5);
+    box-shadow: 0 8px 28px rgba(133, 76, 230, 0.45);
     filter: brightness(1.05);
   }
 
@@ -402,8 +425,8 @@ export const SecondaryButton = styled.a`
   text-decoration: none;
   padding: 13px 28px;
   color: ${({ theme }) => theme.text_primary};
-  background: rgba(255, 255, 255, 0.05);
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: ${({ theme }) => theme.surface_subtle};
+  border: 1.5px solid ${({ theme }) => theme.border_strong};
   border-radius: 12px;
   font-size: 15px;
   font-weight: 600;
@@ -411,8 +434,8 @@ export const SecondaryButton = styled.a`
   letter-spacing: 0.2px;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.25);
+    background: ${({ theme }) => theme.surface_hover};
+    border-color: ${({ theme }) => theme.primary_border};
     transform: translateY(-2px);
   }
 
@@ -439,19 +462,19 @@ export const SocialIcon = styled.a`
   justify-content: center;
   width: 42px;
   height: 42px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  background: ${({ theme }) => theme.surface_subtle};
+  border: 1.5px solid ${({ theme }) => theme.border_subtle};
   border-radius: 10px;
   color: ${({ theme }) => theme.text_secondary};
   font-size: 18px;
   transition: all 0.25s ease;
 
   &:hover {
-    background: rgba(133, 76, 230, 0.15);
-    border-color: rgba(133, 76, 230, 0.5);
-    color: #c084fc;
+    background: ${({ theme }) => theme.primary_soft};
+    border-color: ${({ theme }) => theme.primary_hover_border};
+    color: ${({ theme }) => theme.primary_text};
     transform: translateY(-3px);
-    box-shadow: 0 4px 16px rgba(133, 76, 230, 0.25);
+    box-shadow: 0 4px 16px rgba(133, 76, 230, 0.22);
   }
 
   @media (max-width: 640px) {

@@ -15,9 +15,10 @@ const shimmer = keyframes`
 
 const FooterContainer = styled.footer`
   width: 100%;
-  background: linear-gradient(180deg, #060610 0%, #04040c 100%);
+  background: ${({ theme }) => theme.footer_bg};
   position: relative;
   overflow: hidden;
+  transition: background 0.3s ease;
 
   &::before {
     content: "";
@@ -72,7 +73,7 @@ const TopSection = styled.div`
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 48px;
   padding-bottom: 40px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid ${({ theme }) => theme.divider};
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
@@ -134,18 +135,23 @@ const SocialIcon = styled.a`
   width: 40px;
   height: 40px;
   color: ${({ theme }) => theme.text_secondary};
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: ${({ theme }) => theme.surface_subtle};
+  border: 1px solid ${({ theme }) => theme.border_subtle};
   border-radius: 11px;
   transition: all 0.22s ease;
   font-size: 17px;
 
   &:hover {
-    color: ${({ hoverColor }) => hoverColor || "#c084fc"};
+    color: ${({ hoverColor, theme }) =>
+      hoverColor === "#fff" && !theme.isDark
+        ? theme.text_primary
+        : hoverColor || theme.primary_text};
     background: ${({ hoverColor }) =>
-      hoverColor ? `${hoverColor}15` : "rgba(133, 76, 230, 0.12)"};
-    border-color: ${({ hoverColor }) =>
-      hoverColor || "rgba(133, 76, 230, 0.4)"};
+      hoverColor ? `${hoverColor}18` : "rgba(133, 76, 230, 0.12)"};
+    border-color: ${({ hoverColor, theme }) =>
+      hoverColor === "#fff" && !theme.isDark
+        ? theme.border_strong
+        : hoverColor || theme.primary_border};
     transform: translateY(-3px);
     box-shadow: 0 6px 20px
       ${({ hoverColor }) =>
@@ -200,7 +206,7 @@ const NavLink = styled.a`
   gap: 6px;
 
   &:hover {
-    color: #00f5ff;
+    color: ${({ theme }) => theme.accent_cyan};
     transform: translateX(4px);
   }
 
@@ -227,24 +233,24 @@ const BottomBar = styled.div`
 
 const Copyright = styled.p`
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.3);
+  color: ${({ theme }) => theme.text_subtle};
   margin: 0;
 
   span {
-    color: rgba(255, 255, 255, 0.5);
+    color: ${({ theme }) => theme.text_secondary};
     font-weight: 600;
   }
 `;
 
 const BuiltWith = styled.div`
   font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.25);
+  color: ${({ theme }) => theme.text_subtle};
   display: flex;
   align-items: center;
   gap: 4px;
 
   span {
-    color: #ff006e;
+    color: ${({ theme }) => theme.accent_pink};
     font-size: 14px;
   }
 `;

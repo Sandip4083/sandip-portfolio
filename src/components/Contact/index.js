@@ -38,9 +38,9 @@ const SectionLabel = styled.div`
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.22);
+  color: ${({ theme }) => theme.accent_emerald};
+  background: ${({ theme }) => theme.accent_emerald_soft};
+  border: 1px solid ${({ theme }) => theme.accent_emerald_border};
   padding: 6px 18px;
   border-radius: 100px;
 `;
@@ -55,7 +55,11 @@ const Title = styled.h2`
   margin: 0;
 
   span {
-    background: linear-gradient(135deg, #10b981, #00f5ff);
+    background: linear-gradient(
+      135deg,
+      ${({ theme }) => theme.accent_emerald},
+      ${({ theme }) => theme.accent_cyan}
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -76,13 +80,15 @@ const ContactForm = styled.form`
   max-width: 600px;
   display: flex;
   flex-direction: column;
-  background: rgba(17, 17, 32, 0.9);
+  background: ${({ theme }) => theme.card_alpha};
   backdrop-filter: blur(24px);
   padding: 40px 36px;
   border-radius: 24px;
   gap: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid ${({ theme }) => theme.border_subtle};
+  box-shadow: ${({ theme }) => (theme.isDark ? "none" : theme.shadow_card)};
   margin-top: 32px;
+  transition: background 0.3s ease, border-color 0.3s ease;
 
   @media (max-width: 640px) {
     padding: 28px 22px;
@@ -114,8 +120,8 @@ const Label = styled.label`
 
 const ContactInput = styled.input`
   width: 100%;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1.5px solid rgba(255, 255, 255, 0.09);
+  background: ${({ theme }) => theme.surface_subtle};
+  border: 1.5px solid ${({ theme }) => theme.border_subtle};
   outline: none;
   font-size: 15px;
   color: ${({ theme }) => theme.text_primary};
@@ -126,13 +132,13 @@ const ContactInput = styled.input`
 
   &::placeholder {
     color: ${({ theme }) => theme.text_secondary};
-    opacity: 0.5;
+    opacity: 0.65;
   }
 
   &:focus {
-    border-color: rgba(16, 185, 129, 0.5);
-    background: rgba(16, 185, 129, 0.04);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    border-color: ${({ theme }) => theme.accent_emerald_border};
+    background: ${({ theme }) => theme.accent_emerald_soft};
+    box-shadow: 0 0 0 3px ${({ theme }) => theme.accent_emerald_soft};
   }
 
   @media (max-width: 640px) {
@@ -143,8 +149,8 @@ const ContactInput = styled.input`
 
 const ContactInputMessage = styled.textarea`
   width: 100%;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1.5px solid rgba(255, 255, 255, 0.09);
+  background: ${({ theme }) => theme.surface_subtle};
+  border: 1.5px solid ${({ theme }) => theme.border_subtle};
   outline: none;
   font-size: 15px;
   color: ${({ theme }) => theme.text_primary};
@@ -157,13 +163,13 @@ const ContactInputMessage = styled.textarea`
 
   &::placeholder {
     color: ${({ theme }) => theme.text_secondary};
-    opacity: 0.5;
+    opacity: 0.65;
   }
 
   &:focus {
-    border-color: rgba(16, 185, 129, 0.5);
-    background: rgba(16, 185, 129, 0.04);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    border-color: ${({ theme }) => theme.accent_emerald_border};
+    background: ${({ theme }) => theme.accent_emerald_soft};
+    box-shadow: 0 0 0 3px ${({ theme }) => theme.accent_emerald_soft};
   }
 
   @media (max-width: 640px) {
@@ -176,11 +182,14 @@ const ContactInputMessage = styled.textarea`
 const ContactButton = styled.button`
   width: 100%;
   text-align: center;
-  background: linear-gradient(135deg, #10b981, #00f5ff);
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => (theme.isDark ? "#10b981, #00f5ff" : "#059669, #0891b2")}
+  );
   padding: 15px 24px;
   border-radius: 12px;
   border: none;
-  color: #0a0a14;
+  color: ${({ theme }) => theme.button_text};
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
@@ -214,10 +223,10 @@ const MessageBox = styled.div`
   align-items: center;
   gap: 10px;
 
-  ${({ success }) =>
+  ${({ success, theme }) =>
     success
       ? css`
-          color: #065f46;
+          color: ${theme.success_text};
           background: rgba(16, 185, 129, 0.12);
           border: 1.5px solid rgba(16, 185, 129, 0.35);
 
@@ -226,7 +235,7 @@ const MessageBox = styled.div`
           }
         `
       : css`
-          color: #7f1d1d;
+          color: ${theme.error_text};
           background: rgba(220, 38, 38, 0.1);
           border: 1.5px solid rgba(220, 38, 38, 0.35);
 

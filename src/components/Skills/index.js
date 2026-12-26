@@ -37,9 +37,9 @@ const SectionLabel = styled.div`
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #854ce6;
-  background: rgba(133, 76, 230, 0.1);
-  border: 1px solid rgba(133, 76, 230, 0.25);
+  color: ${({ theme }) => theme.primary_text};
+  background: ${({ theme }) => theme.primary_soft};
+  border: 1px solid ${({ theme }) => theme.primary_border};
   padding: 6px 18px;
   border-radius: 100px;
 `;
@@ -54,7 +54,11 @@ const Title = styled.h2`
   margin: 0;
 
   span {
-    background: linear-gradient(135deg, #00f5ff 0%, #854ce6 100%);
+    background: linear-gradient(
+      135deg,
+      ${({ theme }) => theme.accent_cyan} 0%,
+      ${({ theme }) => theme.primary} 100%
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -90,18 +94,20 @@ const SkillsContainer = styled.div`
 const Skill = styled.div`
   width: 100%;
   max-width: 460px;
-  background: rgba(17, 17, 32, 0.8);
+  background: ${({ theme }) => theme.card_alpha};
   border-radius: 20px;
   padding: 28px 32px;
-  border: 1px solid rgba(133, 76, 230, 0.16);
+  border: 1px solid ${({ theme }) => theme.primary_border};
+  box-shadow: ${({ theme }) => (theme.isDark ? "none" : theme.shadow_card)};
   transition:
     border-color 0.25s ease,
     box-shadow 0.25s ease,
-    transform 0.25s ease;
+    transform 0.25s ease,
+    background 0.3s ease;
 
   &:hover {
-    border-color: rgba(133, 76, 230, 0.4);
-    box-shadow: 0 8px 40px rgba(133, 76, 230, 0.12);
+    border-color: ${({ theme }) => theme.primary_hover_border};
+    box-shadow: 0 8px 40px rgba(133, 76, 230, 0.14);
     transform: translateY(-4px);
   }
 
@@ -147,8 +153,8 @@ const SkillItem = styled.div`
   font-size: 13.5px;
   font-weight: 500;
   color: ${({ theme }) => theme.text_secondary};
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: ${({ theme }) => theme.surface_subtle};
+  border: 1px solid ${({ theme }) => theme.border_subtle};
   border-radius: 10px;
   padding: 8px 14px;
   display: flex;
@@ -157,8 +163,8 @@ const SkillItem = styled.div`
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: rgba(133, 76, 230, 0.4);
-    background: rgba(133, 76, 230, 0.08);
+    border-color: ${({ theme }) => theme.primary_border};
+    background: ${({ theme }) => theme.primary_soft};
     color: ${({ theme }) => theme.text_primary};
     transform: translateY(-2px);
   }

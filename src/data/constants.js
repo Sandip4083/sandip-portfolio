@@ -2,6 +2,9 @@ import KIITLogo from "../images/KIIT-logo.png";
 import SmartLogo from "../images/smart.png";
 import KidsLogo from "../images/kids.png";
 import TaskflowLogo from "../images/Taskflow.png";
+import KIITGOLogo from "../images/KIITGO_logo.png";
+import SilentPingLogo from "../images/SilentPing_logo.png";
+import CurroXLogo from "../images/CurroX_logo.png";
 
 export const Bio = {
   name: "Sandip Kumar Sah",
@@ -261,8 +264,7 @@ export const projects = [
     date: "Nov 2025",
     description:
       "A full-stack, responsive web application designed for students and faculty of KIIT University to easily find, track, and manage campus bus transportation.",
-    image:
-      "https://github.com/Sandip4083/KiitGo-Transport-System/blob/main/src/KIITGO_logo.png?raw=true",
+    image: KIITGOLogo,
     tags: ["HTML", "CSS", "JS", "React"],
     category: "web app",
     isLogo: true,
@@ -301,8 +303,7 @@ export const projects = [
     date: "Nov 2025",
     description:
       "SilentPing is a fast and secure anonymous feedback platform built with Next.js. It allows users to register, receive a unique link, and accept anonymous messages smoothly and securely. It also supports shutting down the message acceptance temporarily.",
-    image:
-      "https://github.com/Sandip4083/silentping-app/blob/main/src/assets/SilentPing_logo.png?raw=true",
+    image: SilentPingLogo,
     tags: ["HTML", "CSS", "JS", "TypeScript"],
     category: "web app",
     isLogo: true,
@@ -356,8 +357,7 @@ export const projects = [
     date: "2025",
     description:
       "A beautiful, modern, and feature-rich currency converter built with Flutter. Convert between 160+ world currencies with real-time exchange rates!",
-    image:
-      "https://github.com/user-attachments/assets/8d2a4b87-b73d-440e-aaf9-6d5652228ce8",
+    image: CurroXLogo,
     tags: ["Flutter", "Dart", "SharedPreferences"],
     category: "mobile app",
     isLogo: true,

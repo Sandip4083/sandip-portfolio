@@ -14,7 +14,6 @@ html {
 body {
   margin: 0 !important;
   padding: 0;
-  background-color: #0a0a14;
   overflow-x: hidden;
 }
 
@@ -22,10 +21,6 @@ body {
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0d0d1a;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -47,10 +42,4 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* Selection highlight */
-::selection {
-  background: rgba(133, 76, 230, 0.3);
-  color: #fff;
 }

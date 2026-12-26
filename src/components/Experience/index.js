@@ -39,9 +39,9 @@ const SectionLabel = styled.div`
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #00f5ff;
-  background: rgba(0, 245, 255, 0.08);
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  color: ${({ theme }) => theme.accent_cyan};
+  background: ${({ theme }) => theme.accent_cyan_soft};
+  border: 1px solid ${({ theme }) => theme.accent_cyan_border};
   padding: 6px 18px;
   border-radius: 100px;
 `;
@@ -56,7 +56,11 @@ const Title = styled.h2`
   margin: 0;
 
   span {
-    background: linear-gradient(135deg, #00f5ff 0%, #854ce6 100%);
+    background: linear-gradient(
+      135deg,
+      ${({ theme }) => theme.accent_cyan} 0%,
+      ${({ theme }) => theme.primary} 100%
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -76,8 +80,8 @@ const ComingSoonCard = styled.div`
   margin-top: 48px;
   width: 100%;
   max-width: 600px;
-  background: rgba(17, 17, 32, 0.8);
-  border: 1px dashed rgba(133, 76, 230, 0.35);
+  background: ${({ theme }) => theme.card_alpha};
+  border: 1px dashed ${({ theme }) => theme.primary_border};
   border-radius: 20px;
   padding: 52px 40px;
   display: flex;
@@ -85,6 +89,7 @@ const ComingSoonCard = styled.div`
   align-items: center;
   gap: 16px;
   text-align: center;
+  box-shadow: ${({ theme }) => (theme.isDark ? "none" : theme.shadow_card)};
 
   .icon {
     font-size: 52px;
@@ -115,7 +120,7 @@ const ComingSoonCard = styled.div`
     padding: 6px 16px;
     font-size: 13px;
     font-weight: 600;
-    color: #c084fc;
+    color: ${({ theme }) => theme.primary_text};
     margin-top: 8px;
 
     &::before {
